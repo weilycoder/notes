@@ -1,10 +1,5 @@
 ---
 title: Jabberwocky I (Ynoi Easy Round 2016)
-date: 2025-10-08 10:52:55
-updated: 2025-10-08 10:52:55
-categories:
-  - OI
-  - solution
 tags:
   - euler-totient
   - number-theory

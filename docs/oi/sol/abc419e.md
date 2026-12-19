@@ -1,10 +1,5 @@
 ---
 title: Subarray Sum Divisibility (ABC 419)
-date: 2025-08-18 22:44:46
-updated: 2025-08-18 22:44:46
-categories:
-  - OI
-  - solution
 tags:
   - Dynamic-Programming
 ---

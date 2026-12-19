@@ -1,10 +1,5 @@
 ---
 title: Broken Device (JOISC 2017)
-date: 2025-08-09 01:26:52
-updated: 2025-08-09 01:26:52
-categories:
-  - OI
-  - solution
 tags:
   - communication
   - constructive

@@ -1,10 +1,5 @@
 ---
 title: Subset Product Problem (AGC 205 E)
-date: 2025-09-14 17:27:58
-updated: 2025-09-14 17:27:58
-categories:
-  - OI
-  - solution
 tags:
   - bits
 ---

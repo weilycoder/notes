@@ -1,10 +1,5 @@
 ---
 title: Increasing Numbers (AGC 011 E)
-date: 2025-08-09 19:33:16
-updated: 2025-08-09 19:33:16
-categories:
-  - OI
-  - solution
 tags:
   - greedy
   - binary-search

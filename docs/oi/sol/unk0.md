@@ -1,10 +1,5 @@
 ---
 title: 神秘构造题 1
-date: 2025-08-22 14:59:53
-updated: 2025-08-22 14:59:53
-categories:
-  - OI
-  - solution
 tags:
   - Ad-hoc
   - construction

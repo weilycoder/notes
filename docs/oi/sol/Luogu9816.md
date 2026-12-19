@@ -1,10 +1,5 @@
 ---
 title: Luogu 9816
-date: 2025-08-09 18:26:21
-updated: 2025-08-09 18:26:21
-categories:
-  - OI
-  - solution
 tags:
   - math(oi)
   - binary-lifting
