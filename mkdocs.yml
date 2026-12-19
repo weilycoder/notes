@@ -110,3 +110,4 @@ nav:
           - Installation: tools/wsl/installation.md
           - Configuration: tools/wsl/configuration.md
           - Zsh: tools/wsl/zsh.md
+  - 旧博客文章: legacy/index.md
