@@ -2,8 +2,6 @@
 
 原 Hexo 博客文章归档；以下是迁移后的 Markdown 正文。
 
-[关于作者](about.md)
-
 ## Math
 
 - [F(a, S) = 0 类数列通项](a-s-sequence.md)
@@ -88,7 +86,6 @@
 - [BIOS 中断调用 (int 10H)](int10H.md)
 - [monaco-editor-test](monaco-editor-test.md)
 - [Sympy 向量计算](sympy-vec.md)
-- [Arknights Theme 修改日志](theme-modify.md)
 
 ## CTF
 
