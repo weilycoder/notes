@@ -1,6 +1,7 @@
-import os
-import sys
 import argparse
+import os
+import subprocess
+import sys
 
 
 def write_temp_settings(
@@ -16,7 +17,7 @@ def write_temp_settings(
         temp_settings.write(settings_content)
 
 
-def main():
+def main() -> int:
     parser = argparse.ArgumentParser(
         description="Build MkDocs site with a specific site URL.",
     )
@@ -35,12 +36,16 @@ def main():
 
     args = parser.parse_args()
     write_temp_settings(args.url)
-    os.system(f"python -m mkdocs {args.command} -f mkdocs.temp.yml")
+    result = subprocess.run(
+        [sys.executable, "-m", "mkdocs", args.command, "-f", "mkdocs.temp.yml"],
+        check=False,
+    )
+    return result.returncode
 
 
 if __name__ == "__main__":
     try:
-        main()
+        sys.exit(main())
     except KeyboardInterrupt:
         sys.exit(0)
     finally:
