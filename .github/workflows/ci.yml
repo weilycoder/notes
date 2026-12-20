@@ -1,29 +1,38 @@
-name: ci
+name: Deploy documentation
 on:
   push:
     branches:
       - main
+  workflow_dispatch:
 permissions:
   contents: write
+concurrency:
+  group: documentation-deploy
+  cancel-in-progress: false
 jobs:
   deploy:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Configure Git Credentials
-        run: |
-          git config user.name github-actions[bot]
-          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
       - uses: actions/setup-python@v5
         with:
-          python-version: 3.x
-      - run: echo "cache_id=$(date --utc '+%V')" >> $GITHUB_ENV
-      - uses: actions/cache@v4
-        with:
-          key: mkdocs-material-${{ env.cache_id }}
-          path: ~/.cache
-          restore-keys: |
-            mkdocs-material-
-      - run: pip install mkdocs-material
-      - run: python -u run_with_url.py "gh-deploy --force" https://weilycoder.github.io/notes/
-      - run: python -u run_with_url.py "gh-deploy --force --remote-branch cf-pages --site-dir cf-pages" https://weilycoder.dpdns.org/
+          python-version: '3.12'
+      - run: python -m pip install zensical==0.1.7
+      - name: Build both sites before publishing either
+        run: |
+          python build_for_url.py https://weilycoder.github.io/notes/ site/gh-pages
+          python build_for_url.py https://weilycoder.dpdns.org/ site/cf-pages
+      - name: Configure Git author
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+      - name: Publish GitHub Pages branch
+        env:
+          BRANCH: gh-pages
+          SOURCE: site/gh-pages
+        run: bash .github/scripts/publish-branch.sh
+      - name: Publish Cloudflare Pages branch
+        env:
+          BRANCH: cf-pages
+          SOURCE: site/cf-pages
+        run: bash .github/scripts/publish-branch.sh

@@ -1,0 +1,156 @@
+[project]
+site_name = "weilycoder's Notes"
+site_url = "https://weilycoder.github.io/notes/"
+repo_url = "https://github.com/weilycoder/notes"
+repo_name = "weilycoder/notes"
+copyright = "Copyright &copy; 2025 - 2026 weilycoder"
+docs_dir = "docs"
+site_dir = "site"
+extra_javascript = [
+  "javascripts/mathjax.js",
+  "https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js",
+]
+
+nav = [
+  { Home = "index.md" },
+  { Math = [
+    { "杂题选做" = "math/misc-exercises.md" },
+    { "圆锥曲线" = [
+      { "标准方程（第一定义）" = "math/conic-section/first-definition.md" },
+      { "焦半径公式（第二定义）" = "math/conic-section/second-definition.md" },
+      { "广义垂径定理（第三定义）" = "math/conic-section/third-definition.md" },
+      { "极坐标方程" = "math/conic-section/polar-equation.md" },
+      { "焦点三角形" = "math/conic-section/focal-triangle.md" },
+      { "调和点列与极点极线" = "math/conic-section/harmonic-division-poles-polars.md" },
+      { "杂项" = "math/conic-section/misc.md" },
+    ] },
+    { "导数基础" = [
+      { "极限" = "math/derivative/limit.md" },
+    ] },
+    { "均值不等式证明（AM-GM）" = "math/AM-GM-proof.md" },
+    { "等差数列的 k 阶前缀和" = "math/AP-k-prefix-sum.md" },
+    { "牛顿恒等式" = "math/newton-identity.md" },
+    { "Sin x 的无穷乘积表达" = "math/sin-x-infinite-product.md" },
+    { "欧拉第二积分" = "math/gamma-function.md" },
+    { "巴塞尔问题和 zeta(2k)" = "math/zeta-2k.md" },
+    { "Attention is all you need (Inequality Proof)" = "math/Attention-is-all-you-need-inequality.md" },
+    { "F(a, S) = 0 类数列通项" = "math/a-s-sequence.md" },
+    { "欧拉乘积公式" = "math/euler-product-formula.md" },
+    { "Nim 游戏及部分变种" = "math/ex-nim.md" },
+    { "有限微积分" = "math/finite-calculus.md" },
+    { "一类一阶递推数列的通项公式求法" = "math/first-order-recursion.md" },
+    { "不动点法求解数列通项" = "math/fixed-point.md" },
+    { "一类分式递推数列的通项公式求法" = "math/frac-recursion.md" },
+    { "部分重要函数渐进估计的初等证明" = "math/funcs-asymptotic.md" },
+    { "Gosper-Algorithm" = "math/Gosper-Algorithm.md" },
+    { "无限幂塔方程" = "math/infinite-power-tower.md" },
+    { "证明给定数为无理数" = "math/irrational-number-proof.md" },
+    { "曼哈顿与切比雪夫距离互化" = "math/manhattan-chebyshev.md" },
+    { "概率论" = "math/probability.md" },
+    { "二次函数的二阶不动点" = "math/quadratic-function-2-fixed-point.md" },
+    { "Surreal Numbers" = "math/surreal.md" },
+    { "Sympy 向量计算" = "math/sympy-vec.md" },
+    { "ZFC 集合论公理体系" = "math/ZFC.md" },
+  ] },
+  { Physics = [
+    { "杂题选做" = "physics/misc-exercises.md" },
+  ] },
+  { OI = [
+    { "杂题选做" = "oi/misc-exercises.md" },
+    { "比赛记录" = "oi/contest-record.md" },
+    { "最短路算法" = "oi/shortest-path-algorithms.md" },
+    { "SPFA 松弛次数的蒙特卡洛试验" = "oi/spfa-monte-carlo.md" },
+    { "组合数计算模板" = "oi/comb-temp.md" },
+    { "多次分块优化区间查询" = "oi/decompose-3.md" },
+    { "WQS 二分优化 DP" = "oi/dp-opt-wqs.md" },
+    { "四边形不等式优化 DP" = "oi/dp-quadrangle.md" },
+    { "斜率优化 DP" = "oi/dp-slope-opt.md" },
+    { dynamic_bitset = "oi/dynamic-bitset.md" },
+    { "快速 GCD 算法" = "oi/fast-gcd.md" },
+    { "快速求解 log2" = "oi/fast-log2.md" },
+    { "快速区间查询" = "oi/fast-static-range-query.md" },
+    { "FWT 入门" = "oi/fwt.md" },
+    { "浅谈主流 Python 解释器的哈希表实现漏洞" = "oi/hack-py-dict.md" },
+    { "期望线性的平面最近点对算法" = "oi/linear-2d-closest-pair-algo.md" },
+    { "Pohlig–Hellman algorithm" = "oi/pohlig–hellman.md" },
+    { "多项式全家桶" = "oi/poly-algo.md" },
+    { "质数判定和快速质因数分解" = "oi/primes.md" },
+    { "树上数子树颜色" = "oi/subtree-color-count.md" },
+    { "快读快写模板 (Linux)" = "oi/temp-fastio.md" },
+    { "快读快写模板 2" = "oi/temp-fastio2.md" },
+    { "十二重计数法" = "oi/XII-Counting.md" },
+  ] },
+  { CTF = [
+    { Misc = [
+      { "Anti-getCurrentPosition" = "ctf/misc/anti-getCurrentPosition.md" },
+      { "Linux 命令" = "ctf/misc/linux-cmd.md" },
+      { "Swaks 发送邮件" = "ctf/misc/swaks.md" },
+    ] },
+  ] },
+  { ASM = [
+    { "BIOS 中断调用 (int 10H)" = "asm/int10H.md" },
+  ] },
+  { Tools = [
+    "tools/about.md",
+    { "Firefox 高级设置" = "tools/firefox-config.md" },
+    { Clash = [ { Hiddify = "tools/clash/hiddify.md" } ] },
+    { Github = [ { education = "tools/github/education.md" } ] },
+    { WSL = [
+      { Installation = "tools/wsl/installation.md" },
+      { Configuration = "tools/wsl/configuration.md" },
+      { Zsh = "tools/wsl/zsh.md" },
+    ] },
+  ] },
+]
+
+[project.theme]
+variant = "classic"
+features = [
+  "content.action.edit",
+  "content.action.view",
+  "content.code.annotate",
+  "content.code.copy",
+  "content.footnote.tooltips",
+  "content.tooltips",
+  "header.autohide",
+  "navigation.footer",
+  "navigation.indexes",
+  "navigation.instant",
+  "navigation.instant.progress",
+  "navigation.path",
+  "navigation.tabs",
+  "navigation.top",
+  "navigation.tracking",
+  "search.highlight",
+  "search.share",
+  "search.suggest",
+  "toc.follow",
+]
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme)"
+toggle.icon = "material/brightness-auto"
+toggle.name = "Switch to light mode"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: light)"
+scheme = "default"
+toggle.icon = "material/brightness-7"
+toggle.name = "Switch to dark mode"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: dark)"
+scheme = "slate"
+toggle.icon = "material/brightness-4"
+toggle.name = "Switch to system preference"
+
+[project.markdown_extensions]
+admonition = {}
+attr_list = {}
+footnotes = {}
+md_in_html = {}
+pymdownx.details = {}
+pymdownx.keys = {}
+pymdownx.superfences = {}
+pymdownx.blocks.caption = {}
+pymdownx.arithmatex.generic = true
