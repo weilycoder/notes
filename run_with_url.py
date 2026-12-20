@@ -8,7 +8,7 @@ def write_temp_settings(
     url: str,
     *,
     settings_file: str = "mkdocs.yml",
-    temp_file: str = "mkdocs.temp.yml",
+    temp_file: str = ".mkdocs.yml",
 ) -> None:
     with open(settings_file, "r", encoding="utf-8", newline="\n") as origin_settings:
         settings_content = origin_settings.read()
@@ -37,7 +37,7 @@ def main() -> int:
     args = parser.parse_args()
     write_temp_settings(args.url)
     result = subprocess.run(
-        [sys.executable, "-m", "mkdocs", args.command, "-f", "mkdocs.temp.yml"],
+        [sys.executable, "-m", "mkdocs", args.command, "-f", ".mkdocs.yml"],
         check=False,
     )
     return result.returncode
@@ -49,5 +49,5 @@ if __name__ == "__main__":
     except KeyboardInterrupt:
         sys.exit(0)
     finally:
-        if os.path.exists("mkdocs.temp.yml"):
-            os.remove("mkdocs.temp.yml")
+        if os.path.exists(".mkdocs.yml"):
+            os.remove(".mkdocs.yml")

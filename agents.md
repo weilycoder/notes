@@ -22,16 +22,16 @@ python run_with_url.py serve https://example.com/
 
 ## How It Works
 
-The script reads `mkdocs.yml` from the current directory, replaces every occurrence of `${SITE_URL}` with the supplied URL, and writes the result to the temporary configuration file `mkdocs.temp.yml`. It then runs:
+The script reads `mkdocs.yml` from the current directory, replaces every occurrence of `${SITE_URL}` with the supplied URL, and writes the result to the temporary configuration file `.mkdocs.yml`. It then runs:
 
 ```bash
-python -m mkdocs COMMAND -f mkdocs.temp.yml
+python -m mkdocs COMMAND -f .mkdocs.yml
 ```
 
-After the command finishes (including when interrupted with Ctrl+C), the script attempts to delete `mkdocs.temp.yml`. Make sure MkDocs and the project's required plugins and theme are installed in the active Python environment.
+After the command finishes (including when interrupted with Ctrl+C), the script attempts to delete `.mkdocs.yml`. Make sure MkDocs and the project's required plugins and theme are installed in the active Python environment.
 
 ## Notes
 
 - Run the script from the repository root, where `mkdocs.yml` is located.
-- `mkdocs.temp.yml` is overwritten and deleted when the script exits. Do not store important content in this file before running the script.
+- `.mkdocs.yml` is overwritten and deleted when the script exits. Do not store important content in this file before running the script.
 - The script invokes the MkDocs command through the system shell, so use a trusted MkDocs subcommand for `COMMAND`.
