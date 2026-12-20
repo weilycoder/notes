@@ -1,0 +1,4520 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://weilycoder.github.io/notes/math/surreal/">
+      
+      
+        <link rel="prev" href="../quadratic-function-2-fixed-point/">
+      
+      
+        <link rel="next" href="../sympy-vec/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Surreal Numbers - weilycoder's Notes</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#_1" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="weilycoder&#39;s Notes" class="md-header__button md-logo" aria-label="weilycoder's Notes" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            weilycoder's Notes
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Surreal Numbers
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m14.3 16-.7-2h-3.2l-.7 2H7.8L11 7h2l3.2 9zM20 8.69V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12zm-9.15 3.96h2.3L12 9z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_2" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to system preference"  type="radio" name="__palette" id="__palette_2">
+    
+      <label class="md-header__button md-icon" title="Switch to system preference" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+          <a href="javascript:void(0)" class="md-search__icon md-icon" title="Share" aria-label="Share" data-clipboard data-clipboard-text="" data-md-component="search-share" tabindex="-1">
+            
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9a3 3 0 0 0-3 3 3 3 0 0 0 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.15c-.05.21-.08.43-.08.66 0 1.61 1.31 2.91 2.92 2.91s2.92-1.3 2.92-2.91A2.92 2.92 0 0 0 18 16.08"/></svg>
+          </a>
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/weilycoder/notes" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    weilycoder/notes
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../misc-exercises/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Math
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../physics/misc-exercises/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Physics
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../oi/misc-exercises/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  OI
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../ctf/misc/anti-getCurrentPosition/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  CTF
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../asm/int10H/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  ASM
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../tools/about/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Tools
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="weilycoder&#39;s Notes" class="md-nav__button md-logo" aria-label="weilycoder's Notes" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    weilycoder's Notes
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/weilycoder/notes" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    weilycoder/notes
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Math
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Math
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../misc-exercises/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    杂题选做
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_2" id="__nav_2_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    圆锥曲线
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    圆锥曲线
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../conic-section/first-definition/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    标准方程（第一定义）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../conic-section/second-definition/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    焦半径公式（第二定义）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../conic-section/third-definition/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    广义垂径定理（第三定义）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../conic-section/polar-equation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    极坐标方程
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../conic-section/focal-triangle/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    焦点三角形
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../conic-section/harmonic-division-poles-polars/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    调和点列与极点极线
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../conic-section/misc/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    杂项
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_3" id="__nav_2_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    导数基础
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    导数基础
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../derivative/limit/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    极限
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../AM-GM-proof/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    均值不等式证明（AM-GM）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../AP-k-prefix-sum/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    等差数列的 k 阶前缀和
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../newton-identity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    牛顿恒等式
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sin-x-infinite-product/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sin x 的无穷乘积表达
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../gamma-function/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    欧拉第二积分
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../zeta-2k/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    巴塞尔问题和 zeta(2k)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Attention-is-all-you-need-inequality/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Attention is all you need (Inequality Proof)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../a-s-sequence/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    F(a, S) = 0 类数列通项
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../euler-product-formula/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    欧拉乘积公式
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ex-nim/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Nim 游戏及部分变种
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../finite-calculus/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    有限微积分
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../first-order-recursion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    一类一阶递推数列的通项公式求法
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fixed-point/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    不动点法求解数列通项
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../frac-recursion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    一类分式递推数列的通项公式求法
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../funcs-asymptotic/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    部分重要函数渐进估计的初等证明
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Gosper-Algorithm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Gosper-Algorithm
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../infinite-power-tower/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    无限幂塔方程
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../irrational-number-proof/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    证明给定数为无理数
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../manhattan-chebyshev/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    曼哈顿与切比雪夫距离互化
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../probability/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    概率论
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../quadratic-function-2-fixed-point/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    二次函数的二阶不动点
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Surreal Numbers
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Surreal Numbers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        构造
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        约定
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        定义
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        超限归纳
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        博弈
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        创造日
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        一些构造
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        诸运算性质和全序域
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="诸运算性质和全序域">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        比较运算律
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="比较运算律">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        等号的自反性
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        不等号的传递性
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        不等号的连接性
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_13" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        加法运算律
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_14" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        减法（相反数）运算律
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_15" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        等式/不等式的基本性质（加法消去律）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_16" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        加法的封闭性
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_17" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        乘法运算律
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_18" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        乘法的封闭性、等式的基本性质与排序不等式
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="乘法的封闭性、等式的基本性质与排序不等式">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_19" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        推论
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_20" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        乘法逆元
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sympy-vec/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sympy 向量计算
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ZFC/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ZFC 集合论公理体系
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Physics
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Physics
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../physics/misc-exercises/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    杂题选做
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OI
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    OI
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../oi/misc-exercises/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    杂题选做
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../oi/contest-record/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    比赛记录
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../oi/shortest-path-algorithms/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    最短路算法
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../oi/spfa-monte-carlo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SPFA 松弛次数的蒙特卡洛试验
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../oi/comb-temp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    组合数计算模板
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../oi/decompose-3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    多次分块优化区间查询
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../oi/dp-opt-wqs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    WQS 二分优化 DP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../oi/dp-quadrangle/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    四边形不等式优化 DP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../oi/dp-slope-opt/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    斜率优化 DP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../oi/dynamic-bitset/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    dynamic_bitset
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../oi/fast-gcd/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    快速 GCD 算法
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../oi/fast-log2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    快速求解 log2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../oi/fast-static-range-query/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    快速区间查询
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../oi/fwt/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FWT 入门
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../oi/hack-py-dict/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    浅谈主流 Python 解释器的哈希表实现漏洞
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../oi/linear-2d-closest-pair-algo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    期望线性的平面最近点对算法
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../oi/pohlig%E2%80%93hellman/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pohlig–Hellman algorithm
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../oi/poly-algo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    多项式全家桶
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../oi/primes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    质数判定和快速质因数分解
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../oi/subtree-color-count/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    树上数子树颜色
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../oi/temp-fastio/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    快读快写模板 (Linux)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../oi/temp-fastio2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    快读快写模板 2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../oi/XII-Counting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    十二重计数法
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CTF
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    CTF
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_1" id="__nav_5_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Misc
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Misc
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ctf/misc/anti-getCurrentPosition/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Anti-getCurrentPosition
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ctf/misc/linux-cmd/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Linux 命令
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ctf/misc/swaks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Swaks 发送邮件
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ASM
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ASM
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../asm/int10H/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    BIOS 中断调用 (int 10H)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tools
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Tools
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tools/about/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    About
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tools/firefox-config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Firefox 高级设置
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_7_3" id="__nav_7_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Clash
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Clash
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tools/clash/hiddify/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hiddify
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_7_4" id="__nav_7_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Github
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Github
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tools/github/education/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    education
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_7_5" id="__nav_7_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    WSL
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    WSL
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tools/wsl/installation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tools/wsl/configuration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tools/wsl/zsh/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Zsh
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        构造
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        约定
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        定义
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        超限归纳
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        博弈
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        创造日
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        一些构造
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        诸运算性质和全序域
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="诸运算性质和全序域">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        比较运算律
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="比较运算律">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        等号的自反性
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        不等号的传递性
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        不等号的连接性
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_13" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        加法运算律
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_14" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        减法（相反数）运算律
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_15" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        等式/不等式的基本性质（加法消去律）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_16" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        加法的封闭性
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_17" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        乘法运算律
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_18" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        乘法的封闭性、等式的基本性质与排序不等式
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="乘法的封闭性、等式的基本性质与排序不等式">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_19" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        推论
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_20" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        乘法逆元
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+  <nav class="md-path" aria-label="Navigation" >
+    <ol class="md-path__list">
+      
+        
+  
+  
+    <li class="md-path__item">
+      <a href="../.." class="md-path__link">
+        
+  <span class="md-ellipsis">
+    Home
+  </span>
+
+      </a>
+    </li>
+  
+
+      
+      
+        
+  
+  
+    
+    
+      <li class="md-path__item">
+        <a href="../misc-exercises/" class="md-path__link">
+          
+  <span class="md-ellipsis">
+    Math
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+    <a href="https://github.com/weilycoder/notes/edit/master/docs/math/surreal.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"/></svg>
+    </a>
+  
+  
+    
+      
+    
+    <a href="https://github.com/weilycoder/notes/raw/master/docs/math/surreal.md" title="View source of this page" class="md-content__button md-icon">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 18c.56 0 1 .44 1 1s-.44 1-1 1-1-.44-1-1 .44-1 1-1m0-3c-2.73 0-5.06 1.66-6 4 .94 2.34 3.27 4 6 4s5.06-1.66 6-4c-.94-2.34-3.27-4-6-4m0 6.5a2.5 2.5 0 0 1-2.5-2.5 2.5 2.5 0 0 1 2.5-2.5 2.5 2.5 0 0 1 2.5 2.5 2.5 2.5 0 0 1-2.5 2.5M9.27 20H6V4h7v5h5v4.07c.7.08 1.36.25 2 .49V8l-6-6H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h4.5a8.2 8.2 0 0 1-1.23-2"/></svg>
+    </a>
+  
+
+
+  <h1>Surreal Numbers</h1>
+
+<p>本文可以视为 weilycoder 阅读 <a href="../../files/ONAG.7z"><em>On Numbers and Games</em></a> 的笔记。</p>
+<h2 id="_1">构造</h2>
+<p>若 <span class="arithmatex">\(L,R\)</span> 为任意满足条件的两个 Surreal Number（超现实数，以下简称“数”）构成的集合，则 <span class="arithmatex">\(\left\{L\mid R\right\}\)</span> 为一个数。</p>
+<p>规定：</p>
+<div class="arithmatex">\[
+\tag{0} \forall x_L \in L,x_R \in R\left(x_L\in\mathbf{No}\land x_R\in\mathbf{No}\land x_L \not \geqslant x_R\right).
+\]</div>
+<h2 id="_2">约定</h2>
+<ul>
+<li>定义 <span class="arithmatex">\(\mathbf{No}\)</span> 表示全体数构成的类（class）。</li>
+<li>若 <span class="arithmatex">\(x:=\left\{L\mid R\right\}\)</span>，则使用 <span class="arithmatex">\(x_L\)</span> 表示 <span class="arithmatex">\(L\)</span> 中的元素；<span class="arithmatex">\(x_R\)</span> 表示 <span class="arithmatex">\(R\)</span> 中的元素。对于 <span class="arithmatex">\(x\)</span>，也记作 <span class="arithmatex">\(\left\{x_L\mid x_R\right\}\)</span>。</li>
+<li><span class="arithmatex">\(x:=\left\{a,b,c,\dots\mid d,e,f\dots\right\}\)</span> 表示 <span class="arithmatex">\(x:=\left\{\left\{a,b,c,\dots\right\}\mid\left\{d,e,f,\dots\right\}\right\}\)</span>。</li>
+</ul>
+<h2 id="_3">定义</h2>
+<ul>
+<li><span class="arithmatex">\(x\geqslant y\)</span> 和 <span class="arithmatex">\(x\leqslant y\)</span> 的定义</li>
+</ul>
+<p>$$
+  \tag{1}
+  \begin{aligned}
+    \left(x\geqslant y\right) &amp;\Leftrightarrow \left(\left(\not\exists x_R\leqslant y\right)\land\left(\not\exists y_L\geqslant x\right)\right); \
+    \left(x\leqslant y\right) &amp;\Leftrightarrow \left(y\geqslant x\right)
+  \end{aligned}
+  $$</p>
+<ul>
+<li><span class="arithmatex">\(x=y\)</span>、<span class="arithmatex">\(x\gt y\)</span>、<span class="arithmatex">\(x\lt y\)</span>、<span class="arithmatex">\(x\ne y\)</span>、<span class="arithmatex">\(x\parallel y\)</span> 的定义</li>
+</ul>
+<p>$$
+  \begin{aligned}
+    \left(x=y\right) &amp;\Leftrightarrow \left(\left(x\geqslant y\right)\land\left(y\geqslant x\right)\right) \
+    \left(x\gt y\right) &amp;\Leftrightarrow \left(\left(x\geqslant y\right)\land\left(y\not\geqslant x\right)\right) \
+    \left(x\lt y\right) &amp;\Leftrightarrow \left(y\gt x\right) \
+    \left(x\ne y\right) &amp;\Leftrightarrow \lnot\left(x=y\right) \
+    \left(x\parallel y\right) &amp;\Leftrightarrow \left(\left(x\not\geqslant y\right)\land \left(y\not\geqslant x\right)\right)
+  \end{aligned}
+  $$</p>
+<ul>
+<li><span class="arithmatex">\(x+y\)</span> 的定义</li>
+</ul>
+<p>$$
+  \tag{2} x+y:=\left{x_L+y,x+y_L\mid x_R+y,x+y_R\right}
+  $$</p>
+<ul>
+<li><span class="arithmatex">\(-x\)</span> 的定义</li>
+</ul>
+<p>$$
+  \tag{3} -x:=\left{-x_R\mid -x_L\right}
+  $$</p>
+<ul>
+<li><span class="arithmatex">\(xy\)</span> 的定义</li>
+</ul>
+<p>$$
+  \tag{4} xy:=\left{x_Ly+xy_L-x_Ly_L,x_Ry+xy_R-x_Ry_R\mid x_Ly+xy_R-x_Ly_R,x_Ry+xy_L-x_Ry_L\right}
+  $$</p>
+<p>以下是一个意义更明确的写法，但是不严谨：</p>
+<p>$$
+  xy:=\left{xy-\left(x-x_L\right)\left(y-y_L\right),xy-\left(x_R-x\right)\left(y_R-y\right)\mid xy+\left(x-x_L\right)\left(y_R-y\right),xy+\left(x_R-x\right)\left(y-y_L\right)\right}
+  $$</p>
+<p>有时也使用 <span class="arithmatex">\(x\cdot y\)</span> 表示两个数相乘。</p>
+<p>由于等号 <span class="arithmatex">\(=\)</span> 的特殊性，需要指出，这里的等号意义比“相等”要弱一些，具体表现在，我们可以构造一种运算 <span class="arithmatex">\(f\)</span>，使得 <span class="arithmatex">\(x=y\)</span> 与 <span class="arithmatex">\(f\left(x\right)=f\left(y\right)\)</span> 不等价。</p>
+<p>因此，我们规定，定义变量的时候，使用 <span class="arithmatex">\(:=\)</span> 表示赋值/定义；使用 <span class="arithmatex">\(\equiv\)</span> 表示两个数的 <span class="arithmatex">\(L\)</span> 和 <span class="arithmatex">\(R\)</span> 分别相等（称为全等/恒等，递归定义，这时若 <span class="arithmatex">\(x\equiv y\)</span>，则显然可以将式子中的一切 <span class="arithmatex">\(y\)</span> 替换为 <span class="arithmatex">\(x\)</span>）。</p>
+<p><strong>code</strong>
+这里使用 Python(3.13) 编写了一个简单的 Surreal Number 的类，对象不可变，支持了 <span class="arithmatex">\(\geqslant,\leqslant,+,-,\times\)</span>（<code>__ge__</code>, <code>__le__</code>, <code>__add__</code>, <code>__neg__</code>, <code>__sub__</code>, <code>__mul__</code>）；可以使用 <code>is</code> 运算判断两个数全等。</p>
+<p>由于 Python hashable 对象的相关 feature，定义 <code>__eq__</code> 为 <span class="arithmatex">\(=\)</span> 会导致一些冲突，而定义 <code>__eq__</code> 为 <span class="arithmatex">\(\equiv\)</span>（<code>is</code>）会导致歧义；故不定义 <code>__eq__</code> 方法。</p>
+<p>方便验证一些数的大小关系。</p>
+<div class="highlight"><pre><span></span><code><span class="c1"># pylint: disable=line-too-long,invalid-name</span>
+
+<span class="sd">"""Surreal Numbers"""</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">functools</span><span class="w"> </span><span class="kn">import</span> <span class="n">lru_cache</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Iterable</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">SurrealNumber</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""A surreal number represented by two sets of surreal numbers."""</span>
+
+    <span class="n">aliases</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="n">SurrealNumber</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="n">No</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">frozenset</span><span class="p">[</span><span class="n">SurrealNumber</span><span class="p">],</span> <span class="nb">frozenset</span><span class="p">[</span><span class="n">SurrealNumber</span><span class="p">]],</span> <span class="n">SurrealNumber</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
+
+    <span class="n">L</span><span class="p">:</span> <span class="nb">frozenset</span><span class="p">[</span><span class="n">SurrealNumber</span><span class="p">]</span>
+    <span class="n">R</span><span class="p">:</span> <span class="nb">frozenset</span><span class="p">[</span><span class="n">SurrealNumber</span><span class="p">]</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__new__</span><span class="p">(</span>
+        <span class="bp">cls</span><span class="p">,</span>
+        <span class="n">left</span><span class="p">:</span> <span class="n">Iterable</span><span class="p">[</span><span class="n">SurrealNumber</span><span class="p">]</span> <span class="o">=</span> <span class="p">(),</span>
+        <span class="n">right</span><span class="p">:</span> <span class="n">Iterable</span><span class="p">[</span><span class="n">SurrealNumber</span><span class="p">]</span> <span class="o">=</span> <span class="p">(),</span>
+        <span class="n">name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">""</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">SurrealNumber</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Create a new surreal number or return an existing one."""</span>
+        <span class="n">key</span> <span class="o">=</span> <span class="p">(</span><span class="nb">frozenset</span><span class="p">(</span><span class="n">left</span><span class="p">),</span> <span class="nb">frozenset</span><span class="p">(</span><span class="n">right</span><span class="p">))</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">all</span><span class="p">(</span><span class="nb">isinstance</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">SurrealNumber</span><span class="p">)</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">key</span><span class="p">[</span><span class="mi">0</span><span class="p">]):</span>
+            <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s2">"Left set must contain only surreal numbers."</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">all</span><span class="p">(</span><span class="nb">isinstance</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">SurrealNumber</span><span class="p">)</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">key</span><span class="p">[</span><span class="mi">1</span><span class="p">]):</span>
+            <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s2">"Right set must contain only surreal numbers."</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">key</span> <span class="ow">not</span> <span class="ow">in</span> <span class="bp">cls</span><span class="o">.</span><span class="n">No</span><span class="p">:</span>
+            <span class="n">instance</span> <span class="o">=</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__new__</span><span class="p">(</span><span class="bp">cls</span><span class="p">)</span>
+            <span class="n">instance</span><span class="o">.</span><span class="n">L</span><span class="p">,</span> <span class="n">instance</span><span class="o">.</span><span class="n">R</span> <span class="o">=</span> <span class="n">key</span>
+            <span class="bp">cls</span><span class="o">.</span><span class="n">No</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="o">=</span> <span class="n">instance</span>
+        <span class="k">if</span> <span class="n">name</span> <span class="o">!=</span> <span class="s2">""</span><span class="p">:</span>
+            <span class="bp">cls</span><span class="o">.</span><span class="n">No</span><span class="p">[</span><span class="n">key</span><span class="p">]</span><span class="o">.</span><span class="n">set_alias</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
+        <span class="k">return</span> <span class="bp">cls</span><span class="o">.</span><span class="n">No</span><span class="p">[</span><span class="n">key</span><span class="p">]</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">set_alias</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Set an alias for the surreal number."""</span>
+        <span class="k">if</span> <span class="bp">self</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">aliases</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Alias already exists for </span><span class="si">{</span><span class="bp">self</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">aliases</span><span class="p">[</span><span class="bp">self</span><span class="p">]</span> <span class="o">=</span> <span class="n">name</span>
+
+    <span class="nd">@lru_cache</span><span class="p">(</span><span class="n">maxsize</span><span class="o">=</span><span class="mi">1</span> <span class="o">&lt;&lt;</span> <span class="mi">24</span><span class="p">)</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__ge__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">other</span><span class="p">:</span> <span class="n">SurrealNumber</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Check if this surreal number is greater than or equal to another."""</span>
+        <span class="k">return</span> <span class="ow">not</span> <span class="nb">any</span><span class="p">(</span><span class="n">right</span> <span class="o">&lt;=</span> <span class="n">other</span> <span class="k">for</span> <span class="n">right</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">R</span><span class="p">)</span> <span class="ow">and</span> <span class="ow">not</span> <span class="nb">any</span><span class="p">(</span><span class="n">left</span> <span class="o">&gt;=</span> <span class="bp">self</span> <span class="k">for</span> <span class="n">left</span> <span class="ow">in</span> <span class="n">other</span><span class="o">.</span><span class="n">L</span><span class="p">)</span>
+
+    <span class="nd">@lru_cache</span><span class="p">(</span><span class="n">maxsize</span><span class="o">=</span><span class="mi">1</span> <span class="o">&lt;&lt;</span> <span class="mi">24</span><span class="p">)</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__le__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">other</span><span class="p">:</span> <span class="n">SurrealNumber</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Check if this surreal number is less than or equal to another."""</span>
+        <span class="k">return</span> <span class="n">other</span> <span class="o">&gt;=</span> <span class="bp">self</span>
+
+    <span class="nd">@lru_cache</span><span class="p">(</span><span class="n">maxsize</span><span class="o">=</span><span class="mi">1</span> <span class="o">&lt;&lt;</span> <span class="mi">24</span><span class="p">)</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__add__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">other</span><span class="p">:</span> <span class="n">SurrealNumber</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">SurrealNumber</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Add two surreal numbers."""</span>
+        <span class="k">return</span> <span class="n">SurrealNumber</span><span class="p">(</span>
+            <span class="p">{</span><span class="n">xL</span> <span class="o">+</span> <span class="n">other</span> <span class="k">for</span> <span class="n">xL</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">L</span><span class="p">}</span> <span class="o">|</span> <span class="p">{</span><span class="bp">self</span> <span class="o">+</span> <span class="n">yL</span> <span class="k">for</span> <span class="n">yL</span> <span class="ow">in</span> <span class="n">other</span><span class="o">.</span><span class="n">L</span><span class="p">},</span>
+            <span class="p">{</span><span class="n">xR</span> <span class="o">+</span> <span class="n">other</span> <span class="k">for</span> <span class="n">xR</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">R</span><span class="p">}</span> <span class="o">|</span> <span class="p">{</span><span class="bp">self</span> <span class="o">+</span> <span class="n">yR</span> <span class="k">for</span> <span class="n">yR</span> <span class="ow">in</span> <span class="n">other</span><span class="o">.</span><span class="n">R</span><span class="p">},</span>
+        <span class="p">)</span>
+
+    <span class="nd">@lru_cache</span><span class="p">(</span><span class="n">maxsize</span><span class="o">=</span><span class="mi">1</span> <span class="o">&lt;&lt;</span> <span class="mi">24</span><span class="p">)</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__neg__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">SurrealNumber</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Negate the surreal number."""</span>
+        <span class="k">return</span> <span class="n">SurrealNumber</span><span class="p">({</span><span class="o">-</span><span class="n">x</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">R</span><span class="p">},</span> <span class="p">{</span><span class="o">-</span><span class="n">x</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">L</span><span class="p">})</span>
+
+    <span class="nd">@lru_cache</span><span class="p">(</span><span class="n">maxsize</span><span class="o">=</span><span class="mi">1</span> <span class="o">&lt;&lt;</span> <span class="mi">24</span><span class="p">)</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__sub__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">other</span><span class="p">:</span> <span class="n">SurrealNumber</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">SurrealNumber</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Subtract two surreal numbers."""</span>
+        <span class="k">return</span> <span class="bp">self</span> <span class="o">+</span> <span class="p">(</span><span class="o">-</span><span class="n">other</span><span class="p">)</span>
+
+    <span class="nd">@lru_cache</span><span class="p">(</span><span class="n">maxsize</span><span class="o">=</span><span class="mi">1</span> <span class="o">&lt;&lt;</span> <span class="mi">24</span><span class="p">)</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__mul__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">other</span><span class="p">:</span> <span class="n">SurrealNumber</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">SurrealNumber</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Multiply two surreal numbers."""</span>
+        <span class="n">L1</span> <span class="o">=</span> <span class="p">{</span><span class="n">xL</span> <span class="o">*</span> <span class="n">other</span> <span class="o">+</span> <span class="bp">self</span> <span class="o">*</span> <span class="n">yL</span> <span class="o">-</span> <span class="n">xL</span> <span class="o">*</span> <span class="n">yL</span> <span class="k">for</span> <span class="n">xL</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">L</span> <span class="k">for</span> <span class="n">yL</span> <span class="ow">in</span> <span class="n">other</span><span class="o">.</span><span class="n">L</span><span class="p">}</span>
+        <span class="n">L2</span> <span class="o">=</span> <span class="p">{</span><span class="n">xR</span> <span class="o">*</span> <span class="n">other</span> <span class="o">+</span> <span class="bp">self</span> <span class="o">*</span> <span class="n">yR</span> <span class="o">-</span> <span class="n">xR</span> <span class="o">*</span> <span class="n">yR</span> <span class="k">for</span> <span class="n">xR</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">R</span> <span class="k">for</span> <span class="n">yR</span> <span class="ow">in</span> <span class="n">other</span><span class="o">.</span><span class="n">R</span><span class="p">}</span>
+        <span class="n">R1</span> <span class="o">=</span> <span class="p">{</span><span class="n">xL</span> <span class="o">*</span> <span class="n">other</span> <span class="o">+</span> <span class="bp">self</span> <span class="o">*</span> <span class="n">yR</span> <span class="o">-</span> <span class="n">xL</span> <span class="o">*</span> <span class="n">yR</span> <span class="k">for</span> <span class="n">xL</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">L</span> <span class="k">for</span> <span class="n">yR</span> <span class="ow">in</span> <span class="n">other</span><span class="o">.</span><span class="n">R</span><span class="p">}</span>
+        <span class="n">R2</span> <span class="o">=</span> <span class="p">{</span><span class="n">xR</span> <span class="o">*</span> <span class="n">other</span> <span class="o">+</span> <span class="bp">self</span> <span class="o">*</span> <span class="n">yL</span> <span class="o">-</span> <span class="n">xR</span> <span class="o">*</span> <span class="n">yL</span> <span class="k">for</span> <span class="n">xR</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">R</span> <span class="k">for</span> <span class="n">yL</span> <span class="ow">in</span> <span class="n">other</span><span class="o">.</span><span class="n">L</span><span class="p">}</span>
+        <span class="k">return</span> <span class="n">SurrealNumber</span><span class="p">(</span><span class="n">L1</span> <span class="o">|</span> <span class="n">L2</span><span class="p">,</span> <span class="n">R1</span> <span class="o">|</span> <span class="n">R2</span><span class="p">)</span>
+
+    <span class="nd">@lru_cache</span><span class="p">(</span><span class="n">maxsize</span><span class="o">=</span><span class="mi">1</span> <span class="o">&lt;&lt;</span> <span class="mi">24</span><span class="p">)</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">to_string</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">alias</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Return a string representation of the surreal number."""</span>
+        <span class="k">if</span> <span class="n">alias</span> <span class="ow">and</span> <span class="bp">self</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">aliases</span><span class="p">:</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">aliases</span><span class="p">[</span><span class="bp">self</span><span class="p">]</span>
+        <span class="n">left_str</span> <span class="o">=</span> <span class="s2">", "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">sorted</span><span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">to_string</span><span class="p">(</span><span class="n">alias</span><span class="p">)</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">L</span><span class="p">))</span>
+        <span class="n">right_str</span> <span class="o">=</span> <span class="s2">", "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">sorted</span><span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">to_string</span><span class="p">(</span><span class="n">alias</span><span class="p">)</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">R</span><span class="p">))</span>
+        <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="se">{{</span><span class="si">{</span><span class="n">left_str</span><span class="si">}</span><span class="s2"> | </span><span class="si">{</span><span class="n">right_str</span><span class="si">}</span><span class="se">}}</span><span class="s2">"</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__repr__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Return a string representation of the surreal number."""</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">to_string</span><span class="p">()</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__str__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Return a string representation of the surreal number."""</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">to_string</span><span class="p">()</span>
+</code></pre></div>
+<h2 id="_4">超限归纳</h2>
+<p>不加说明地引入“超限归纳法”。</p>
+<p>假设一个性质 <span class="arithmatex">\(P\)</span> 满足：<span class="arithmatex">\(\left(P\left(x_L\right)\land P\left(x_R\right)\right)\Rightarrow P\left(x\right)\)</span>，则任意数 <span class="arithmatex">\(x\)</span> 都满足性质 <span class="arithmatex">\(P\left(x\right)\)</span>。</p>
+<p>二元形式为，若 <span class="arithmatex">\(P\)</span> 满足：<span class="arithmatex">\(\left(P\left(x_L,y\right)\land P\left(x_R,y\right)\land P\left(x,y_L\right)\land P\left(x,y_R\right)\right)\Rightarrow P\left(x,y\right)\)</span>，则任意数 <span class="arithmatex">\(x,y\)</span> 满足 <span class="arithmatex">\(P\left(x,y\right)\)</span>。</p>
+<p>没有归纳起点 <span class="arithmatex">\(P\left(0\right)\)</span> 的原因留给读者思考。</p>
+<h2 id="_5">博弈</h2>
+<p>我们同样允许表达式 <span class="arithmatex">\(x=\left\{L\mid R\right\}\)</span>，这里 <span class="arithmatex">\(L,R\)</span> 不满足 <span class="arithmatex">\(\mathrm{\left(0\right)}\)</span>。</p>
+<p>由于这种形式在非公平博弈中被引入，我们称它为博弈（game）。</p>
+<p>（值得指出的是，公平博弈属于非公平博弈，因此 Nim 数也可以使用博弈表述）。</p>
+<p>显然博弈也应该满足超限归纳法。</p>
+<h2 id="_6">创造日</h2>
+<p>由于数的定义是递归进行的，因此每个数的构造必须依赖曾经构造的数。但当我们还没有构造任何一个数的时候，我们所能使用的数集只有 <span class="arithmatex">\(\varnothing\)</span>。</p>
+<p>因此，我们在最开始的时候只能构造 <span class="arithmatex">\(\left\{\mid\right\}\)</span>，我们将它称为 <span class="arithmatex">\(0\)</span>。我们不妨称这是第 <span class="arithmatex">\(0\)</span> 天。</p>
+<p>接下来，我们可以使用 <span class="arithmatex">\(0\)</span> 作为 <span class="arithmatex">\(L\)</span> 或 <span class="arithmatex">\(R\)</span> 中的元素，因此可以构造出 <span class="arithmatex">\(\left\{0\mid \right\}\)</span> 和 <span class="arithmatex">\(\left\{\mid 0\right\}\)</span>，分别称它们为 <span class="arithmatex">\(1\)</span> 和 <span class="arithmatex">\(-1\)</span>，并称这时为第 <span class="arithmatex">\(1\)</span> 天。</p>
+<p>如此不断进行下去，第 <span class="arithmatex">\(n\)</span> 天构造的所有数中，<span class="arithmatex">\(n\)</span> 是最大的一个，而 <span class="arithmatex">\(-n\)</span> 是最小的一个。</p>
+<p>由于允许无限集合的出现，这个过程可以持续到第 <span class="arithmatex">\(\omega\)</span> 天，并可以继续下去。由此可以看到，Surreal Numbers 的数量至少和序数同样多，这样 <span class="arithmatex">\(\mathbf{No}\)</span> 不能成为一个集合（set）而只能成为一个类（class）。</p>
+<p><img alt="Surreal Numbers" src="../../image/ONAG-22.png" /></p>
+<h2 id="_7">一些构造</h2>
+<div class="arithmatex">\[
+\begin{aligned}
+  0 &amp;= \left\{\mid\right\} \\
+  1 &amp;= \left\{0\mid\right\} \\
+  -1 &amp;=\left\{\mid 0\right\} \\
+  2 &amp;= \left\{1\mid\right\}=\left\{0,1\mid\right\}=\cdots \\
+  -2 &amp;= \left\{\mid -1\right\}=\left\{\mid -1,0\right\}=\cdots \\
+  \frac{1}{2} &amp;= \left\{0\mid 1\right\}=\left\{-1,0\mid 1\right\}=\cdots \\
+  &amp;\cdots \\
+  \omega &amp;= \left\{0,1,2,\cdots,\mid\right\} \\
+  \epsilon &amp;= \left\{0\mid 1,\frac{1}{2},\frac{1}{4},\cdots\right\} \\
+  \frac{1}{3} &amp;= \left\{\frac{1}{4},\frac{1}{4}+\frac{1}{16},\cdots\mid \frac{1}{2},\frac{1}{2}-\frac{1}{8},\cdots\right\} \\
+  &amp;\cdots
+\end{aligned}
+\]</div>
+<p>可以验证，上述命名符合我们使用实数的习惯（<span class="arithmatex">\(1+1=2,0\lt 1\lt 2,\cdots\)</span>）。</p>
+<p>这里给出一个可以简化比较的引理：</p>
+<ul>
+<li>若 <span class="arithmatex">\(y\not\geqslant x\)</span>，则 <span class="arithmatex">\(\left\{y,x_L\mid x_R\right\}=x\)</span>；</li>
+<li>若 <span class="arithmatex">\(y\not\leqslant x\)</span>，则 <span class="arithmatex">\(\left\{x_L\mid y,x_R\right\}=x\)</span>。</li>
+</ul>
+<h2 id="_8">诸运算性质和全序域</h2>
+<p>若无说明，以下定理适用于全体博弈。</p>
+<h3 id="_9">比较运算律</h3>
+<h4 id="_10">等号的自反性</h4>
+<div class="arithmatex">\[
+\tag{T0}
+\begin{align*}
+  \tag{i} x \not\geqslant x_R \\
+  \tag{ii} x_L \not\geqslant x \\
+  \tag{iii} x \geqslant x \\
+  \tag{iv} x = x
+\end{align*}
+\]</div>
+<p><strong>Proof</strong>
+1. 将定义中的 <span class="arithmatex">\(y\)</span> 使用 <span class="arithmatex">\(x_R\)</span> 替换，发现一定有 <span class="arithmatex">\(x_R\leqslant x_R'\)</span>，因此 <span class="arithmatex">\(x\geqslant x_R\)</span> 不成立。
+2. 同理可证。
+3. 令 <span class="arithmatex">\(y:=x\)</span>，我们已经证明不存在 <span class="arithmatex">\(x_R\leqslant y\)</span> 且不存在 <span class="arithmatex">\(y_L\geqslant x\)</span>，因此 <span class="arithmatex">\(x\geqslant y\)</span>。
+4. 由等号的定义得。</p>
+<h4 id="_11">不等号的传递性</h4>
+<div class="arithmatex">\[
+\tag{T1}
+\left(\left(x\geqslant y\right)\land \left(y\geqslant z\right)\right) \Rightarrow x\geqslant z
+\]</div>
+<p><strong>Proof</strong>
+因为 <span class="arithmatex">\(x\geqslant y\)</span>，因此不存在 <span class="arithmatex">\(x_R\leqslant y\)</span>，由归纳假设，不存在 <span class="arithmatex">\(x_R\leqslant z\)</span>，同理得不存在 <span class="arithmatex">\(z_L\geqslant x\)</span>，因此命题成立。</p>
+<p><span class="arithmatex">\(\mathrm{\left(T1\right)}\)</span> 的推论很多，下面列出一部分：</p>
+<div class="arithmatex">\[
+\begin{align*}
+  \tag{i} \left(\left(x\leqslant y\right)\land \left(y\leqslant z\right)\right) &amp;\Rightarrow x\leqslant z \\
+  \tag{ii} \left(\left(x=y\right)\land \left(y=z\right)\right) &amp;\Rightarrow x=z \\
+  \tag{iii} \left(\left(x=y\right)\land \left(y\ne z\right)\right) &amp;\Rightarrow x\ne z \\
+  \tag{iv} \left(\left(x=y\right)\land \left(y\geqslant z\right)\right) &amp;\Rightarrow x\geqslant z \\
+  \tag{v} \left(\left(x\geqslant y\right)\land \left(y=z\right)\right) &amp;\Rightarrow x\geqslant z \\
+  \tag{vi} \left(\left(x\geqslant y\right)\land \left(y\gt z\right)\right) &amp;\Rightarrow x\gt z \\
+  \tag{vii} \left(\left(x\gt y\right)\land \left(y\geqslant z\right)\right) &amp;\Rightarrow x\gt z \\
+  \tag{viii} \left(\left(x=y\right)\land \left(y\gt z\right)\right) &amp;\Rightarrow x\gt z \\
+  \tag{ix} \left(\left(x\gt y\right)\land \left(y=z\right)\right) &amp;\Rightarrow x\gt z \\
+  \tag{x} \left(\left(x\geqslant y\right)\land \left(y\not\leqslant z\right)\right) &amp;\Rightarrow x\not\leqslant z \\
+  \tag{xi} \left(\left(x\not\leqslant y\right)\land \left(y\geqslant z\right)\right) &amp;\Rightarrow x\not\leqslant z \\
+  \tag{xii} \left(\left(x=y\right)\land \left(y\parallel z\right)\right) &amp;\Rightarrow x\parallel z
+\end{align*}
+\]</div>
+<p><strong>Proof</strong>
++ <span class="arithmatex">\(\mathrm{\left(i\right)}\)</span>：将 <span class="arithmatex">\(\mathrm{T1}\left(x,y,z\right)\)</span> 换成 <span class="arithmatex">\(\mathrm{T1}\left(z,y,x\right)\)</span> 即可；
++ <span class="arithmatex">\(\mathrm{\left(ii\right)}\)</span>：由 <span class="arithmatex">\(\mathrm{\left(T1\right)}\)</span> 和 <span class="arithmatex">\(\mathrm{\left(i\right)}\)</span> 得；
++ <span class="arithmatex">\(\mathrm{\left(iii\right)}\)</span>：反证，不成立由 <span class="arithmatex">\(\mathrm{\left(ii\right)}\)</span> 得矛盾；
++ <span class="arithmatex">\(\mathrm{\left(iv\right)}\)</span>：显然是 <span class="arithmatex">\(\mathrm{\left(T1\right)}\)</span> 的子集；
++ <span class="arithmatex">\(\mathrm{\left(v\right)}\)</span>：同上；
++ <span class="arithmatex">\(\mathrm{\left(vi\right)}\)</span>：由 <span class="arithmatex">\(\mathrm{\left(T1\right)}\)</span> 得 <span class="arithmatex">\(x\geqslant z\)</span>，又 <span class="arithmatex">\(x=z\)</span> 导出矛盾；
++ <span class="arithmatex">\(\mathrm{\left(vii\right)}\)</span>：与 <span class="arithmatex">\(\mathrm{vi}\)</span> 类似；
++ <span class="arithmatex">\(\mathrm{\left(viii\right)}\)</span>：<span class="arithmatex">\(\mathrm{\left(vi\right)}\)</span> 的子集；
++ <span class="arithmatex">\(\mathrm{\left(ix\right)}\)</span>：<span class="arithmatex">\(\mathrm{\left(vii\right)}\)</span> 的子集；
++ <span class="arithmatex">\(\mathrm{\left(x\right)}\)</span>：反证法；
++ <span class="arithmatex">\(\mathrm{\left(xi\right)}\)</span>：反证法；
++ <span class="arithmatex">\(\mathrm{\left(xii\right)}\)</span>：由 <span class="arithmatex">\(\mathrm{\left(x\right)}\)</span> 和 <span class="arithmatex">\(\mathrm{\left(xi\right)}\)</span> 得。</p>
+<p>尽量选用了大于号形式的结果，如果将 <span class="arithmatex">\(x,z\)</span> 轮换，可以得到小于号形式的结果（就像 <span class="arithmatex">\(\mathrm{\left(i\right)}\)</span>）。</p>
+<h4 id="_12">不等号的连接性</h4>
+<p>这条定理需要用到 <span class="arithmatex">\(\mathrm{\left(0\right)}\)</span>，因此对于博弈不适用。</p>
+<div class="arithmatex">\[
+\tag{T2}
+\begin{aligned}
+  \forall &amp;\left(x\in\mathbf{No}\right)\left(\forall x_L,x_R \left(x_L\lt x\lt x_R\right)\right) \\
+  \forall &amp;\left(x,y\in\mathbf{No}\right)\left(x\leqslant y\lor y\leqslant x\right)
+\end{aligned}
+\]</div>
+<p><strong>Proof</strong>
+1. 已经证明 <span class="arithmatex">\(x\not\geqslant x_R\)</span>，故只需证明 <span class="arithmatex">\(x_R\geqslant x\)</span>。根据定义，它成立当且仅当 <span class="arithmatex">\(x_{RR}\leqslant x\)</span> 或 <span class="arithmatex">\(x_R\leqslant x_L\)</span>。若前者成立，根据归纳假设，有 <span class="arithmatex">\(x_R\lt x_{RR}\leqslant x\)</span>。而后者根据 <span class="arithmatex">\(\mathrm{\left(0\right)}\)</span> 不成立。
+2. 若 <span class="arithmatex">\(x\not\geqslant y\)</span>，则 <span class="arithmatex">\(x_R\leqslant y\)</span> 或 <span class="arithmatex">\(x\leqslant y_L\)</span>，即 <span class="arithmatex">\(x\lt x_R\leqslant y\)</span> 或 <span class="arithmatex">\(x\leqslant y_L\lt y\)</span>。</p>
+<p>因此，<span class="arithmatex">\(\mathbf{No}\)</span> 是<strong>全序</strong>的</p>
+<h3 id="_13">加法运算律</h3>
+<div class="arithmatex">\[
+\tag{T3}
+\begin{align*}
+  x+0 &amp;\equiv x \\
+  x+y &amp;\equiv y+x \\
+  \left(x+y\right)+z &amp;\equiv x+\left(y+z\right)
+\end{align*}
+\]</div>
+<p><strong>Proof</strong>
+$$
+\begin{aligned}
+  x+0
+  &amp;\equiv \left{x_L+0\mid x_R+0\right} \
+  &amp;\equiv \left{x_L\mid x_R\right} \
+  &amp;\equiv x \
+  x+y
+  &amp;\equiv \left{x_L+y,x+y_L\mid x_R+y,x+y_R\right} \
+  &amp;\equiv \left{y+x_L,y_L+x\mid y+x_R,y_R+x\right} \
+  &amp;\equiv \left{y_L+x,y+x_L\mid y_R+x,y+x_R\right} \
+  &amp;\equiv y+x \
+  \left(x+y\right)+z
+  &amp;\equiv \left{\left(x+y\right)_L+z,\left(x+y\right)+z_L\mid \cdots\right} \
+  &amp;\equiv \left{\left(x_L+y\right)+z,\left(x+y_L\right)+z,\left(x+y\right)+z_L\mid\cdots\right} \
+  &amp;\equiv \left{x_L+\left(y+z\right),x+\left(y_L+z\right),x+\left(y+z_L\right)\mid\cdots\right} \
+  &amp;\equiv \cdots \
+  &amp;\equiv x+\left(y+z\right)
+\end{aligned}
+$$</p>
+<p><span class="arithmatex">\(x+0\equiv x\)</span> 意味着 <span class="arithmatex">\(0\)</span> 是加法单位元，这也是我们将 <span class="arithmatex">\(\left\{\mid\right\}\)</span> 称为 <span class="arithmatex">\(0\)</span> 的原因。</p>
+<h3 id="_14">减法（相反数）运算律</h3>
+<div class="arithmatex">\[
+\tag{T4}
+\begin{align*}
+  \tag{i} -\left(x+y\right) &amp;\equiv \left(-x\right)+\left(-y\right) \\
+  \tag{ii} -\left(-x\right) &amp;\equiv x \\
+  \tag{iii} x+\left(-x\right) &amp;= 0
+\end{align*}
+\]</div>
+<p><strong>Proof</strong>
+<span class="arithmatex">\(\mathrm{\left(i\right)}\)</span> 和 <span class="arithmatex">\(\mathrm{\left(ii\right)}\)</span> 是显然的：</p>
+<div class="arithmatex">\[
+\begin{aligned}
+  -\left(x+y\right)
+  &amp;\equiv -\left\{x_L+y,x+y_L\mid x_R+y,x+y_R\right\} \\
+  &amp;\equiv \left\{-\left(x_R+y\right),-\left(x+y_R\right)\mid -\left(x_L+y\right),-\left(x+y_L\right)\right\} \\
+  &amp;\equiv \left\{-x_R-y,-x-y_R\mid -x_L-y,-x-y_L\right\} \\
+  &amp;\equiv \left(-x\right)+\left(-y\right) \\
+  -\left(-x\right)
+  &amp;\equiv -\left\{-x_R\mid -x_L\right\} \\
+  &amp;\equiv \left\{x_L\mid x_R\right\} \\
+  &amp;\equiv x \\
+\end{aligned}
+\]</div>
+<hr />
+<p>注意 <span class="arithmatex">\(\mathrm{\left(iii\right)}\)</span> 中的符号不是 <span class="arithmatex">\(\equiv\)</span>。</p>
+<p>若 <span class="arithmatex">\(x+\left(-x\right)\not\geqslant 0\)</span>，则存在 <span class="arithmatex">\(\left(x+\left(-x\right)\right)_R\leqslant 0\)</span>，即 <span class="arithmatex">\(x+\left(-x_L\right)\leqslant 0\)</span> 或 <span class="arithmatex">\(x_R+\left(-x\right)\leqslant 0\)</span>，但是后者不成立，因为根据归纳假设，有 <span class="arithmatex">\(x_L+\left(-x_L\right)\geqslant 0\)</span> 和 <span class="arithmatex">\(x_R+\left(-x_R\right)\geqslant 0\)</span>。同理 <span class="arithmatex">\(x+\left(-x\right)\not\leqslant 0\)</span> 不成立。故 <span class="arithmatex">\(x+\left(-x\right)=0\)</span>。</p>
+<p>顺便，后文中将 <span class="arithmatex">\(x+\left(-y\right)\)</span> 记为 <span class="arithmatex">\(x-y\)</span>。</p>
+<h3 id="_15">等式/不等式的基本性质（加法消去律）</h3>
+<div class="arithmatex">\[
+\tag{T5}
+y\geqslant z \Leftrightarrow x+y\geqslant x+z
+\]</div>
+<p><strong>Proof</strong>
+若 <span class="arithmatex">\(x+y\geqslant x+z\)</span>，则不会有</p>
+<div class="arithmatex">\[
+x+y_R\leqslant x+z\lor x+y\leqslant x+z_L
+\]</div>
+<p>根据归纳假设，等价于不会有 <span class="arithmatex">\(y_R\leqslant z\lor y\leqslant z_L\)</span>，因此 <span class="arithmatex">\(y\geqslant z\)</span>。</p>
+<hr />
+<p>若 <span class="arithmatex">\(x+y\not\geqslant x+z\)</span>，则有</p>
+<div class="arithmatex">\[
+x_R+y\leqslant x+y\lor x+y_R\leqslant x+z\lor x+y\leqslant x_L+z\lor x+y\leqslant x+z_L
+\]</div>
+<p>此时如果 <span class="arithmatex">\(y\geqslant z\)</span> 成立，则</p>
+<div class="arithmatex">\[
+x_R+y\leqslant x+y\lor x+y_R\leqslant x+y\lor x+z\leqslant x_L+z\lor x+z\leqslant x+z_L
+\]</div>
+<p>以上的每个式子都将导出矛盾。</p>
+<p>综上所述，<span class="arithmatex">\(y\geqslant z\Leftrightarrow x+y\geqslant x+z\)</span>。</p>
+<p>这条定理也有不少推论，简单列一下：</p>
+<div class="arithmatex">\[
+\begin{align*}
+  \forall a=b,c=d &amp;: a+c=b+d \\
+  \forall a=b,c\leqslant d &amp;: a+c\leqslant b+d \\
+  \forall a\leqslant b,c\leqslant d &amp;: a+c\leqslant b+d \\
+  \forall a\lt b,c\leqslant d &amp;: a+c\lt b+d \\
+  \forall a\not\leqslant b,c\geqslant d &amp;: a+c\not\leqslant b+d
+\end{align*}
+\]</div>
+<p>顺便，请注意 <span class="arithmatex">\(\exists a\not\leqslant b, c\not\leqslant d:a+c\leqslant b+d\)</span>，例如 <span class="arithmatex">\(a=c=\ast,b=d=0\)</span>，这里 <span class="arithmatex">\(\ast=\left\{0\mid 0\right\}\)</span>。</p>
+<h3 id="_16">加法的封闭性</h3>
+<div class="arithmatex">\[
+\tag{T6}
+\begin{align*}
+  \tag{i} 0\in\mathbf{No} \\
+  \tag{ii} x\in\mathbf{No}\Rightarrow -x\in\mathbf{No} \\
+  \tag{iii} x,y\in\mathbf{No}\Rightarrow x+y\in\mathbf{No}
+\end{align*}
+\]</div>
+<p><strong>Proof</strong>
+由于不存在 <span class="arithmatex">\(0_L\)</span> 和 <span class="arithmatex">\(0_R\)</span>，因此不存在 <span class="arithmatex">\(0_L\geqslant 0_R\)</span>，故 <span class="arithmatex">\(0\in\mathbf{No}\)</span>。</p>
+<hr />
+<p>由于 <span class="arithmatex">\(x_L\lt x\lt x_R\)</span> 且 <span class="arithmatex">\(x_L,x_R\in\mathbf{No}\)</span>，因此 <span class="arithmatex">\(-x_R\lt -x\lt -x_L\)</span> 且 <span class="arithmatex">\(-x_R,-x_L\in\mathbf{No}\)</span>。</p>
+<hr />
+<p>容易得到</p>
+<div class="arithmatex">\[
+x_L+y,x+y_L\lt x+y\lt x_R+y,x+y_R
+\]</div>
+<p>同时 <span class="arithmatex">\(x_L+y,x+y_L,x_R+y,x+y_R\in\mathbf{No}\)</span>。</p>
+<p>根据这些定理，<span class="arithmatex">\(\mathbf{No}\)</span> 在 <span class="arithmatex">\(+\)</span> 运算下构成<strong>全序交换群</strong>。</p>
+<h3 id="_17">乘法运算律</h3>
+<div class="arithmatex">\[
+\tag{T7}
+\begin{align*}
+  x\cdot 0 &amp;\equiv 0 \\
+  x\cdot 1 &amp;\equiv 1 \\
+  xy &amp;\equiv yx \\
+  \left(-x\right)y &amp;\equiv x\left(-y\right) \\
+  &amp;\equiv -xy \\
+  \left(x+y\right)z &amp;= xz+yz \\
+  \left(xy\right)z &amp;= x\left(yz\right)
+\end{align*}
+\]</div>
+<p>容易证明但证明较繁，故略。</p>
+<p>值得指出的是，<span class="arithmatex">\(=\)</span> 连接的定律是由于 <span class="arithmatex">\(x+\left(-x\right)=0\)</span> 使用等号连接。</p>
+<h3 id="_18">乘法的封闭性、等式的基本性质与排序不等式</h3>
+<div class="arithmatex">\[
+\tag{T8}
+\begin{align*}
+  \tag{i} \forall x,y\in\mathbf{No} &amp;\Rightarrow xy\in\mathbf{No} \\
+  \tag{ii} \forall x_1,x_2,y\in\mathbf{No}\land x_1=x_2 &amp;\Rightarrow x_1y=x_2y \\
+  \tag{iii} \forall x_1,x_2,y_1,y_2\in\mathbf{No}\land x_1\leqslant x_2\land y_1\leqslant y_2 &amp;\Rightarrow x_1y_2+x_2y_1\leqslant x_1y_1+x_2y_2
+\end{align*}
+\]</div>
+<p><span class="arithmatex">\(\mathrm{\left(iii\right)}\)</span> 中不等式严格当且仅当条件中两个不等式均严格。</p>
+<p>原文没有为 <span class="arithmatex">\(\mathrm{\left(ii\right)},\mathrm{\left(iii\right)}\)</span> 标注 <span class="arithmatex">\(\cdot\in\mathbf{No}\)</span>，但根据证明可以推断，且不满足时可以举出反例。</p>
+<p>另外，其实 <span class="arithmatex">\(\mathrm{\left(ii\right)},\mathrm{\left(iii\right)}\)</span> 不需要均满足 <span class="arithmatex">\(\cdot\in\mathbf{No}\)</span>，但是我懒得讨论了，毕竟乘法对于博弈的用途不大。</p>
+<p><strong>Proof</strong></p>
+<p>首先，我们将 <span class="arithmatex">\(\mathrm{\left(iii\right)}\)</span> 记为 <span class="arithmatex">\(P\left(x_1,x_2,y_1,y_2\right)\)</span>。</p>
+<p>考虑证明 <span class="arithmatex">\(\mathrm{\left(i\right)}\)</span>，只需要</p>
+<div class="arithmatex">\[
+x_{L_1}y+xy_L-x_{L_1}y_L\lt x_{L_2}y+xy_R-x_{L_2}y_R
+\]</div>
+<p>如果 <span class="arithmatex">\(x_{L_1}\leqslant x_{L_2}\)</span>，有</p>
+<div class="arithmatex">\[
+x_{L_1}y+xy_L-x_{L_1}y_L\leqslant x_{L_2}+xy_{L}-x_{L_2}y_L\lt x_{L_2}y+xy_R-x_{L_2}y_R
+\]</div>
+<p>上式需要 <span class="arithmatex">\(P\left(x_{L_1},x_{L_2},y_L,y\right)\)</span> 和 <span class="arithmatex">\(P\left(x_{L_2},x,y_L,y_R\right)\)</span>。</p>
+<p>若 <span class="arithmatex">\(x_{L_2}\leqslant x_{L_1}\)</span>，则</p>
+<div class="arithmatex">\[
+x_{L_1}y+xy_L-x_{L_1}y_L\lt x_{L_1}y+xy_R-x_{L_1}y_R\leqslant x_{L_2}y+xy_R-x_{L_2}y_R
+\]</div>
+<p>这需要 <span class="arithmatex">\(P\left(x_{L_2},x_{L_1},y,y_R\right)\)</span> 和 <span class="arithmatex">\(P\left(x_{L_1},x,y_L,y_R\right)\)</span>。</p>
+<p>根据归纳假设 <span class="arithmatex">\(\mathrm{\left(iii\right)}\)</span>，以上的 <span class="arithmatex">\(4\)</span> 个条件应该全部成立，故 <span class="arithmatex">\(\mathrm{\left(i\right)}\)</span> 成立。</p>
+<hr />
+<p>考虑 <span class="arithmatex">\(\mathrm{\left(ii\right)}\)</span>，这需要</p>
+<div class="arithmatex">\[
+\begin{aligned}
+  \left(x_1y\right)_L\lt x_2y \\
+  \left(x_1y\right)_R\gt x_2y \\
+  \left(x_2y\right)_L\lt x_1y \\
+  \left(x_2y\right)_R\gt x_1y \\
+\end{aligned}
+\]</div>
+<p>根据乘法定义</p>
+<div class="arithmatex">\[
+\begin{aligned}
+x_{1_L}y+x_1y_L-x_{1_L}y_L &amp;\lt x_2y \\
+x_{1_R}y+x_1y_R-x_{1_L}y_R &amp;\lt x_2y \\
+x_{1_L}y+x_1y_R-x_{1_L}y_R &amp;\gt x_2y \\
+x_{1_R}y+x_1y_L-x_{1_R}y_L &amp;\gt x_2y \\
+x_{2_L}y+x_2y_L-x_{2_L}y_L &amp;\lt x_1y \\
+x_{2_R}y+x_2y_R-x_{2_L}y_R &amp;\lt x_1y \\
+x_{2_L}y+x_2y_R-x_{2_L}y_R &amp;\gt x_1y \\
+x_{2_R}y+x_2y_L-x_{2_R}y_L &amp;\gt x_1y \\
+\end{aligned}
+\]</div>
+<p>利用归纳假设 <span class="arithmatex">\(\mathrm{\left(iii\right)}\)</span> 并移项：</p>
+<div class="arithmatex">\[
+\begin{aligned}
+x_2y_L+x_{1_L}y &amp;\lt x_2y+x_{1_L}y_L \\
+x_2y_R+x_{1_R}y &amp;\lt x_2y+x_{1_L}y_R \\
+x_2y_R+x_{1_L}y &amp;\gt x_2y+x_{1_L}y_R \\
+x_2y_L+x_{1_R}y &amp;\gt x_2y+x_{1_R}y_L \\
+x_1y_L+x_{2_L}y &amp;\lt x_1y+x_{2_L}y_L \\
+x_1y_R+x_{2_R}y &amp;\lt x_1y+x_{2_L}y_R \\
+x_1y_R+x_{2_L}y &amp;\gt x_1y+x_{2_L}y_R \\
+x_1y_L+x_{2_R}y &amp;\gt x_1y+x_{2_R}y_L \\
+\end{aligned}
+\]</div>
+<p>以 <span class="arithmatex">\(x_2y_L+x_{1_L}y\lt x_2y+x_{1_L}y_L\)</span> 为例，其等价于 <span class="arithmatex">\(P\left(x_{1_L},x_2,y_L,y\right)\)</span>，即 <span class="arithmatex">\(P\left(x_{2_L},x_2,y_L,y\right)\)</span>，根据归纳假设 <span class="arithmatex">\(\mathrm{\left(iii\right)}\)</span>，后者成立。</p>
+<hr />
+<p>考虑 <span class="arithmatex">\(\mathrm{\left(iii\right)}\)</span>，注意到 <span class="arithmatex">\(x_1=x_2\)</span> 或 <span class="arithmatex">\(y_1=y_2\)</span> 的情况都可以从 <span class="arithmatex">\(\mathrm{\left(ii\right)}\)</span> 得到，因此只需要考虑 <span class="arithmatex">\(x_1\lt x_2\)</span> 且 <span class="arithmatex">\(y_1\lt y_2\)</span>。</p>
+<p>既然 <span class="arithmatex">\(x_1\lt x_2\)</span>，则 <span class="arithmatex">\(x_1\lt x_{1_R}\leqslant x_2\)</span> 或 <span class="arithmatex">\(x_1\leqslant x_{2_L}\lt x_2\)</span>。以前者为例，<span class="arithmatex">\(P\left(x_1,x_2,y_1,y_2\right)\)</span> 可以从 <span class="arithmatex">\(P\left(x_1,x_{1_R},y_1,y_2\right)\)</span> 和 <span class="arithmatex">\(P\left(x_{1_R},x_2,y_1,y_2\right)\)</span> 得到，其中后者是归纳假设。</p>
+<p>总之，我们只需要考虑</p>
+<div class="arithmatex">\[
+\begin{aligned}
+  P\left(x_L,x,y_L,y\right) \\
+  P\left(x_L,x,y,y_R\right) \\
+  P\left(x,x_R,y_L,y\right) \\
+  P\left(x,x_R,y_L,y\right)
+\end{aligned}
+\]</div>
+<p>这等价于</p>
+<div class="arithmatex">\[
+\left(xy\right)_L\lt xy\lt \left(xy\right)_R
+\]</div>
+<p>这样，已经证明全部的数构成<strong>全序环</strong>。</p>
+<h4 id="_19">推论</h4>
+<div class="arithmatex">\[
+\tag{T9} x,y\in\mathbf{No}\land x\geqslant 0\land y\geqslant 0\Rightarrow xy\geqslant 0
+\]</div>
+<p><strong>Proof</strong>
+应用 <span class="arithmatex">\(P\left(0,x,0,y\right)\)</span> 即可。</p>
+<h3 id="_20">乘法逆元</h3>
+<p>对于 <span class="arithmatex">\(x\gt 0\)</span>，定义</p>
+<div class="arithmatex">\[
+\tag{5}
+x^{-1}=\left\{0,\dfrac{1+\left(x_R-x\right)\left(x^{-1}\right)_L}{x_R},\dfrac{1+\left(x_L-x\right)\left(x^{-1}\right)_R}{x_L}\mid \dfrac{1+\left(x_L-x\right)\left(x^{-1}\right)_L}{x_L},\dfrac{1+\left(x_R-x\right)\left(x^{-1}\right)_R}{x_R}\right\}
+\]</div>
+<p>式中的 <span class="arithmatex">\(x_L,x_R\)</span> 同样只取正数。</p>
+<p>请注意 <span class="arithmatex">\(x^{-1}\)</span> 是递归定义的，甚至在定义中使用了 <span class="arithmatex">\(x^{-1}\)</span> 的左右项，这可以理解为 <span class="arithmatex">\(x^{-1}\)</span> 的左右项是由旧的项递推生成的。我们保证了 <span class="arithmatex">\(\exists x^{-1}_L\equiv0\)</span>，这可以看作是递归定义的起点。</p>
+<p>另外，<span class="arithmatex">\(\dfrac{\alpha}{\beta}\)</span> 定义为 <span class="arithmatex">\(\alpha\cdot\beta^{-1}\)</span>（按照习惯）。</p>
+<hr />
+<div class="arithmatex">\[
+\tag{T10}
+\begin{align*}
+  \tag{i} x\left(x^{-1}\right)_L &amp;\lt 1\lt x\left(x^{-1}\right)_R \\
+  \tag{ii} x^{-1}&amp;\in\mathbf{No} \\
+  \tag{iii} \left(x\cdot x^{-1}\right)_L&amp;\lt 1\lt \left(x\cdot x^{-1}\right)_R \\
+  \tag{iv} x\cdot x^{-1}&amp;=1
+\end{align*}
+\]</div>
+<p>以上 <span class="arithmatex">\(x\gt 0\)</span>。</p>
+<p><strong>Proof</strong>
+简便起见，令 <span class="arithmatex">\(y=x^{-1}\)</span>。</p>
+<p>观察到 <span class="arithmatex">\(y\)</span> 的项的定义满足：</p>
+<div class="arithmatex">\[
+y^{\prime\prime}=\dfrac{1+\left(x^{\prime}-x\right)y^{\prime}}{x^{\prime}}
+\]</div>
+<p>这里 <span class="arithmatex">\(y^{\prime}\)</span> 是比 <span class="arithmatex">\(y^{\prime\prime}\)</span> “更早”定义的项；<span class="arithmatex">\(x^{\prime}\)</span> 是 <span class="arithmatex">\(x\)</span> 的非 <span class="arithmatex">\(0\)</span> 项。</p>
+<p>上式可以写成</p>
+<div class="arithmatex">\[
+1-xy^{\prime\prime}=\left(1-xy^{\prime}\right)\dfrac{x^{\prime}-x}{x^{\prime}}
+\]</div>
+<p>这表明，若 <span class="arithmatex">\(y^{\prime}\)</span> 满足 <span class="arithmatex">\(\mathrm{\left(i\right)}\)</span>，则 <span class="arithmatex">\(y^{\prime\prime}\)</span> 也满足，而起点 <span class="arithmatex">\(0\)</span> 满足 <span class="arithmatex">\(\mathrm{\left(i\right)}\)</span>。</p>
+<hr />
+<p>显然没有 <span class="arithmatex">\(y_L\geqslant y_R\)</span>。</p>
+<hr />
+<p><span class="arithmatex">\(xy\)</span> 的项的形式为 <span class="arithmatex">\(x^{\prime}y+xy^{\prime}-x^{\prime}y^{\prime}\)</span>，后者可以写为 <span class="arithmatex">\(1+x^{\prime}\left(y-y^{\prime\prime}\right)\)</span>。</p>
+<hr />
+<p>由 <span class="arithmatex">\(\mathrm{\left(iii\right)}\)</span> 易得。</p>
+<p>至此，已经证明 <span class="arithmatex">\(\mathbf{No}\)</span> 是一个<strong>全序域</strong>。</p>
+<p><em>另外需要指出的是，通常语境下，<strong>群</strong>（<strong>group</strong>）、<strong>环</strong>（<strong>ring</strong>）、<strong>域</strong>（<strong>field</strong>）均用于描述 <strong>集合</strong>（<strong>set</strong>）而不是 <strong>类</strong>（<strong>class</strong>）。原文将前三个术语进行了首字母大写，来和通常语义区分，这里统一注明。</em></p>
+<hr />
+<p>更进一步地，<em>Clive Bach</em> 发现了平方根的定义，对于非负数 <span class="arithmatex">\(x\)</span> 及其正项，有</p>
+<div class="arithmatex">\[
+\sqrt{x}=y=\left\{\sqrt{x_L},\dfrac{x+y_Ly_R}{y_L+y_R}\mid \sqrt{x_R},\dfrac{x+y_Ly_{L\ast}}{y_L+y_{L\ast}},\dfrac{x+y_Ry_{R\ast}}{y_R+y_{R\ast}}\right\}
+\]</div>
+<p>另外，<em>Martin Kruskal</em> 指出，<span class="arithmatex">\(\dfrac{1}{x}\)</span> 的项也可以写成</p>
+<div class="arithmatex">\[
+\dfrac{1-\prod\left(1-\dfrac{x}{x_i}\right)}{x}
+\]</div>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../quadratic-function-2-fixed-point/" class="md-footer__link md-footer__link--prev" aria-label="Previous: 二次函数的二阶不动点">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                二次函数的二阶不动点
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../sympy-vec/" class="md-footer__link md-footer__link--next" aria-label="Next: Sympy 向量计算">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Sympy 向量计算
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2025 - 2026 weilycoder
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+      <div class="md-progress" data-md-component="progress" role="progressbar"></div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["content.action.edit", "content.action.view", "content.code.annotate", "content.code.copy", "content.footnote.tooltips", "content.tooltips", "header.autohide", "navigation.footer", "navigation.indexes", "navigation.instant", "navigation.instant.progress", "navigation.path", "navigation.tabs", "navigation.top", "navigation.tracking", "search.highlight", "search.share", "search.suggest", "toc.follow"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../javascripts/mathjax.js"></script>
+      
+        <script src="../../javascripts/clarity.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>
