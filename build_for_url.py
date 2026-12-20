@@ -7,7 +7,6 @@ import subprocess
 import tempfile
 from pathlib import Path
 
-
 ROOT = Path(__file__).resolve().parent
 
 
@@ -43,8 +42,12 @@ def main() -> None:
     # The config stays at the project root so relative docs_dir and site_dir resolve
     # exactly as they do for zensical.toml. The temporary config is always removed.
     with tempfile.NamedTemporaryFile(
-        mode="w", encoding="utf-8", suffix=".toml", prefix=".zensical-",
-        dir=ROOT, delete=False,
+        mode="w",
+        encoding="utf-8",
+        suffix=".toml",
+        prefix=".zensical-",
+        dir=ROOT,
+        delete=False,
     ) as temporary:
         temporary.write(config)
         config_path = Path(temporary.name)
