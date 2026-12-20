@@ -1,5 +1,6 @@
 import argparse
 import os
+import shlex
 import subprocess
 import sys
 
@@ -37,7 +38,14 @@ def main() -> int:
     args = parser.parse_args()
     write_temp_settings(args.url)
     result = subprocess.run(
-        [sys.executable, "-m", "mkdocs", args.command, "-f", ".mkdocs.yml"],
+        [
+            sys.executable,
+            "-m",
+            "mkdocs",
+            *shlex.split(args.command),
+            "-f",
+            ".mkdocs.yml",
+        ],
         check=False,
     )
     return result.returncode
