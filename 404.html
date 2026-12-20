@@ -1,4 +1,6 @@
 
+
+
 <!doctype html>
 <html lang="en" class="no-js">
   <head>
@@ -11,11 +13,13 @@
       
       
       
+      
+      
         
       
       
       <link rel="icon" href="/notes/assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+      <meta name="generator" content="zensical-0.1.7">
     
     
       
@@ -23,10 +27,16 @@
       
     
     
-      <link rel="stylesheet" href="/notes/assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="/notes/assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      <link rel="stylesheet" href="/notes/assets/stylesheets/classic/main.8121bb91.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="/notes/assets/stylesheets/classic/palette.813d4b3f.min.css">
+      
       
       
 
@@ -40,12 +50,12 @@
         
         
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,500,500i,700,700i%7CRoboto+Mono:400,400i,700,700i&amp;display=fallback">
         <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
       
     
     
-    <script>__md_scope=new URL("/notes/",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("/notes",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce((e,t)=>(e<<5)-e+t.charCodeAt(0),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
     
       
 
@@ -66,9 +76,11 @@
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
     <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
-    <label class="md-overlay" for="__drawer"></label>
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
     <div data-md-component="skip">
-      
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
     </div>
     <div data-md-component="announce">
       
@@ -79,7 +91,7 @@
 
 <header class="md-header" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="Header">
-    <a href="/notes/." title="weilycoder&#39;s Notes" class="md-header__button md-logo" aria-label="weilycoder's Notes" data-md-component="logo">
+    <a href="/notes/" title="weilycoder&#x27;s Notes" class="md-header__button md-logo" aria-label="weilycoder's Notes" data-md-component="logo">
       
   
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
@@ -88,6 +100,7 @@
     <label class="md-header__button md-icon" for="__drawer">
       
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+      <span class="md-visually-hidden">Navigation</span>
     </label>
     <div class="md-header__title" data-md-component="header-title">
       <div class="md-header__ellipsis">
@@ -152,61 +165,28 @@
         <label class="md-header__button md-icon" for="__search">
           
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+          <span class="md-visually-hidden">Search</span>
         </label>
-        <div class="md-search" data-md-component="search" role="dialog">
-  <label class="md-search__overlay" for="__search"></label>
-  <div class="md-search__inner" role="search">
-    <form class="md-search__form" name="search">
-      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
-      <label class="md-search__icon md-icon" for="__search">
-        
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
-        
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
-      </label>
-      <nav class="md-search__options" aria-label="Search">
-        
-          <a href="javascript:void(0)" class="md-search__icon md-icon" title="Share" aria-label="Share" data-clipboard data-clipboard-text="" data-md-component="search-share" tabindex="-1">
-            
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9a3 3 0 0 0-3 3 3 3 0 0 0 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.15c-.05.21-.08.43-.08.66 0 1.61 1.31 2.91 2.92 2.91s2.92-1.3 2.92-2.91A2.92 2.92 0 0 0 18 16.08"/></svg>
-          </a>
-        
-        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
-          
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
-        </button>
-      </nav>
-      
-        <div class="md-search__suggest" data-md-component="search-suggest"></div>
-      
-    </form>
-    <div class="md-search__output">
-      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
-        <div class="md-search-result" data-md-component="search-result">
-          <div class="md-search-result__meta">
-            Initializing search
-          </div>
-          <ol class="md-search-result__list" role="presentation"></ol>
-        </div>
-      </div>
-    </div>
-  </div>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
 </div>
       
     
-    
-      <div class="md-header__source">
+    <div class="md-header__source">
+      
         <a href="https://github.com/weilycoder/notes" title="Go to repository" class="md-source" data-md-component="source">
   <div class="md-source__icon md-icon">
     
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
   </div>
   <div class="md-source__repository">
     weilycoder/notes
   </div>
 </a>
-      </div>
-    
+      
+    </div>
   </nav>
   
 </header>
@@ -227,11 +207,8 @@
   
   
     <li class="md-tabs__item">
-      <a href="/notes/." class="md-tabs__link">
+      <a href="/notes/" class="md-tabs__link">
         
-  
-  
-    
   
   Home
 
@@ -246,13 +223,69 @@
   
   
     
+      
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
     
       <li class="md-tabs__item">
         <a href="/notes/math/misc-exercises/" class="md-tabs__link">
           
-  
-  
-    
   
   Math
 
@@ -268,13 +301,17 @@
   
   
     
+      
+      
+        
+      
+    
+    
+    
     
       <li class="md-tabs__item">
         <a href="/notes/physics/misc-exercises/" class="md-tabs__link">
           
-  
-  
-    
   
   Physics
 
@@ -290,13 +327,61 @@
   
   
     
+      
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
     
       <li class="md-tabs__item">
         <a href="/notes/oi/misc-exercises/" class="md-tabs__link">
           
-  
-  
-    
   
   OI
 
@@ -312,6 +397,13 @@
   
   
     
+      
+      
+        
+      
+    
+    
+    
     
       
   
@@ -319,13 +411,21 @@
   
   
     
+      
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
     
       <li class="md-tabs__item">
         <a href="/notes/ctf/misc/anti-getCurrentPosition/" class="md-tabs__link">
           
-  
-  
-    
   
   CTF
 
@@ -344,13 +444,17 @@
   
   
     
+      
+      
+        
+      
+    
+    
+    
     
       <li class="md-tabs__item">
         <a href="/notes/asm/int10H/" class="md-tabs__link">
           
-  
-  
-    
   
   ASM
 
@@ -366,13 +470,25 @@
   
   
     
+      
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
     
       <li class="md-tabs__item">
         <a href="/notes/tools/about/" class="md-tabs__link">
           
-  
-  
-    
   
   Tools
 
@@ -404,7 +520,7 @@
 
 <nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
-    <a href="/notes/." title="weilycoder&#39;s Notes" class="md-nav__button md-logo" aria-label="weilycoder's Notes" data-md-component="logo">
+    <a href="/notes/" title="weilycoder&#x27;s Notes" class="md-nav__button md-logo" aria-label="weilycoder's Notes" data-md-component="logo">
       
   
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
@@ -417,7 +533,7 @@
       <a href="https://github.com/weilycoder/notes" title="Go to repository" class="md-source" data-md-component="source">
   <div class="md-source__icon md-icon">
     
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
   </div>
   <div class="md-source__repository">
     weilycoder/notes
@@ -434,15 +550,14 @@
   
   
     <li class="md-nav__item">
-      <a href="/notes/." class="md-nav__link">
+      <a href="/notes/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Home
-  
+  Home
 
     
   </span>
@@ -538,8 +653,7 @@
   <span class="md-ellipsis">
     
   
-    Math
-  
+  Math
 
     
   </span>
@@ -549,19 +663,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_2">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_2">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    Math
-  
+  Math
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -574,8 +688,7 @@
   <span class="md-ellipsis">
     
   
-    杂题选做
-  
+  杂题选做
 
     
   </span>
@@ -586,10 +699,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -632,8 +745,7 @@
   <span class="md-ellipsis">
     
   
-    圆锥曲线
-  
+  圆锥曲线
 
     
   </span>
@@ -643,19 +755,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_2_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_2_2">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_2_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_2_2">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    圆锥曲线
-  
+  圆锥曲线
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -668,8 +780,7 @@
   <span class="md-ellipsis">
     
   
-    标准方程（第一定义）
-  
+  标准方程（第一定义）
 
     
   </span>
@@ -680,10 +791,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -696,8 +807,7 @@
   <span class="md-ellipsis">
     
   
-    焦半径公式（第二定义）
-  
+  焦半径公式（第二定义）
 
     
   </span>
@@ -708,10 +818,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -724,8 +834,7 @@
   <span class="md-ellipsis">
     
   
-    广义垂径定理（第三定义）
-  
+  广义垂径定理（第三定义）
 
     
   </span>
@@ -736,10 +845,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -752,8 +861,7 @@
   <span class="md-ellipsis">
     
   
-    极坐标方程
-  
+  极坐标方程
 
     
   </span>
@@ -764,10 +872,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -780,8 +888,7 @@
   <span class="md-ellipsis">
     
   
-    焦点三角形
-  
+  焦点三角形
 
     
   </span>
@@ -792,10 +899,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -808,8 +915,7 @@
   <span class="md-ellipsis">
     
   
-    调和点列与极点极线
-  
+  调和点列与极点极线
 
     
   </span>
@@ -820,10 +926,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -836,8 +942,7 @@
   <span class="md-ellipsis">
     
   
-    杂项
-  
+  杂项
 
     
   </span>
@@ -848,18 +953,19 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -890,8 +996,7 @@
   <span class="md-ellipsis">
     
   
-    导数基础
-  
+  导数基础
 
     
   </span>
@@ -901,19 +1006,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_3_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_2_3">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_3_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_2_3">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    导数基础
-  
+  导数基础
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -926,8 +1031,7 @@
   <span class="md-ellipsis">
     
   
-    极限
-  
+  极限
 
     
   </span>
@@ -938,18 +1042,19 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -962,8 +1067,7 @@
   <span class="md-ellipsis">
     
   
-    均值不等式证明（AM-GM）
-  
+  均值不等式证明（AM-GM）
 
     
   </span>
@@ -974,10 +1078,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -990,8 +1094,7 @@
   <span class="md-ellipsis">
     
   
-    等差数列的 k 阶前缀和
-  
+  等差数列的 k 阶前缀和
 
     
   </span>
@@ -1002,10 +1105,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1018,8 +1121,7 @@
   <span class="md-ellipsis">
     
   
-    牛顿恒等式
-  
+  牛顿恒等式
 
     
   </span>
@@ -1030,10 +1132,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1046,8 +1148,7 @@
   <span class="md-ellipsis">
     
   
-    Sin x 的无穷乘积表达
-  
+  Sin x 的无穷乘积表达
 
     
   </span>
@@ -1058,10 +1159,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1074,8 +1175,7 @@
   <span class="md-ellipsis">
     
   
-    欧拉第二积分
-  
+  欧拉第二积分
 
     
   </span>
@@ -1086,10 +1186,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1102,8 +1202,7 @@
   <span class="md-ellipsis">
     
   
-    巴塞尔问题和 zeta(2k)
-  
+  巴塞尔问题和 zeta(2k)
 
     
   </span>
@@ -1114,10 +1213,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1130,8 +1229,7 @@
   <span class="md-ellipsis">
     
   
-    Attention is all you need (Inequality Proof)
-  
+  Attention is all you need (Inequality Proof)
 
     
   </span>
@@ -1142,10 +1240,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1158,8 +1256,7 @@
   <span class="md-ellipsis">
     
   
-    F(a, S) = 0 类数列通项
-  
+  F(a, S) = 0 类数列通项
 
     
   </span>
@@ -1170,10 +1267,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1186,8 +1283,7 @@
   <span class="md-ellipsis">
     
   
-    欧拉乘积公式
-  
+  欧拉乘积公式
 
     
   </span>
@@ -1198,10 +1294,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1214,8 +1310,7 @@
   <span class="md-ellipsis">
     
   
-    Nim 游戏及部分变种
-  
+  Nim 游戏及部分变种
 
     
   </span>
@@ -1226,10 +1321,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1242,8 +1337,7 @@
   <span class="md-ellipsis">
     
   
-    有限微积分
-  
+  有限微积分
 
     
   </span>
@@ -1254,10 +1348,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1270,8 +1364,7 @@
   <span class="md-ellipsis">
     
   
-    一类一阶递推数列的通项公式求法
-  
+  一类一阶递推数列的通项公式求法
 
     
   </span>
@@ -1282,10 +1375,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1298,8 +1391,7 @@
   <span class="md-ellipsis">
     
   
-    不动点法求解数列通项
-  
+  不动点法求解数列通项
 
     
   </span>
@@ -1310,10 +1402,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1326,8 +1418,7 @@
   <span class="md-ellipsis">
     
   
-    一类分式递推数列的通项公式求法
-  
+  一类分式递推数列的通项公式求法
 
     
   </span>
@@ -1338,10 +1429,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1354,8 +1445,7 @@
   <span class="md-ellipsis">
     
   
-    部分重要函数渐进估计的初等证明
-  
+  部分重要函数渐进估计的初等证明
 
     
   </span>
@@ -1366,10 +1456,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1382,8 +1472,7 @@
   <span class="md-ellipsis">
     
   
-    Gosper-Algorithm
-  
+  Gosper-Algorithm
 
     
   </span>
@@ -1394,10 +1483,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1410,8 +1499,7 @@
   <span class="md-ellipsis">
     
   
-    无限幂塔方程
-  
+  无限幂塔方程
 
     
   </span>
@@ -1422,10 +1510,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1438,8 +1526,7 @@
   <span class="md-ellipsis">
     
   
-    证明给定数为无理数
-  
+  证明给定数为无理数
 
     
   </span>
@@ -1450,10 +1537,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1466,8 +1553,7 @@
   <span class="md-ellipsis">
     
   
-    曼哈顿与切比雪夫距离互化
-  
+  曼哈顿与切比雪夫距离互化
 
     
   </span>
@@ -1478,10 +1564,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1494,8 +1580,7 @@
   <span class="md-ellipsis">
     
   
-    概率论
-  
+  概率论
 
     
   </span>
@@ -1506,10 +1591,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1522,8 +1607,7 @@
   <span class="md-ellipsis">
     
   
-    二次函数的二阶不动点
-  
+  二次函数的二阶不动点
 
     
   </span>
@@ -1534,10 +1618,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1550,8 +1634,7 @@
   <span class="md-ellipsis">
     
   
-    Surreal Numbers
-  
+  Surreal Numbers
 
     
   </span>
@@ -1562,10 +1645,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1578,8 +1661,7 @@
   <span class="md-ellipsis">
     
   
-    Sympy 向量计算
-  
+  Sympy 向量计算
 
     
   </span>
@@ -1590,10 +1672,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1606,8 +1688,7 @@
   <span class="md-ellipsis">
     
   
-    ZFC 集合论公理体系
-  
+  ZFC 集合论公理体系
 
     
   </span>
@@ -1618,10 +1699,11 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
@@ -1659,8 +1741,7 @@
   <span class="md-ellipsis">
     
   
-    Physics
-  
+  Physics
 
     
   </span>
@@ -1670,19 +1751,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    Physics
-  
+  Physics
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -1695,8 +1776,7 @@
   <span class="md-ellipsis">
     
   
-    杂题选做
-  
+  杂题选做
 
     
   </span>
@@ -1707,10 +1787,11 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
@@ -1792,8 +1873,7 @@
   <span class="md-ellipsis">
     
   
-    OI
-  
+  OI
 
     
   </span>
@@ -1803,19 +1883,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_4">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_4">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    OI
-  
+  OI
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -1828,8 +1908,7 @@
   <span class="md-ellipsis">
     
   
-    杂题选做
-  
+  杂题选做
 
     
   </span>
@@ -1840,10 +1919,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1856,8 +1935,7 @@
   <span class="md-ellipsis">
     
   
-    比赛记录
-  
+  比赛记录
 
     
   </span>
@@ -1868,10 +1946,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1884,8 +1962,7 @@
   <span class="md-ellipsis">
     
   
-    最短路算法
-  
+  最短路算法
 
     
   </span>
@@ -1896,10 +1973,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1912,8 +1989,7 @@
   <span class="md-ellipsis">
     
   
-    SPFA 松弛次数的蒙特卡洛试验
-  
+  SPFA 松弛次数的蒙特卡洛试验
 
     
   </span>
@@ -1924,10 +2000,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1940,8 +2016,7 @@
   <span class="md-ellipsis">
     
   
-    组合数计算模板
-  
+  组合数计算模板
 
     
   </span>
@@ -1952,10 +2027,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1968,8 +2043,7 @@
   <span class="md-ellipsis">
     
   
-    多次分块优化区间查询
-  
+  多次分块优化区间查询
 
     
   </span>
@@ -1980,10 +2054,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1996,8 +2070,7 @@
   <span class="md-ellipsis">
     
   
-    WQS 二分优化 DP
-  
+  WQS 二分优化 DP
 
     
   </span>
@@ -2008,10 +2081,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2024,8 +2097,7 @@
   <span class="md-ellipsis">
     
   
-    四边形不等式优化 DP
-  
+  四边形不等式优化 DP
 
     
   </span>
@@ -2036,10 +2108,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2052,8 +2124,7 @@
   <span class="md-ellipsis">
     
   
-    斜率优化 DP
-  
+  斜率优化 DP
 
     
   </span>
@@ -2064,10 +2135,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2080,8 +2151,7 @@
   <span class="md-ellipsis">
     
   
-    dynamic_bitset
-  
+  dynamic_bitset
 
     
   </span>
@@ -2092,10 +2162,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2108,8 +2178,7 @@
   <span class="md-ellipsis">
     
   
-    快速 GCD 算法
-  
+  快速 GCD 算法
 
     
   </span>
@@ -2120,10 +2189,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2136,8 +2205,7 @@
   <span class="md-ellipsis">
     
   
-    快速求解 log2
-  
+  快速求解 log2
 
     
   </span>
@@ -2148,10 +2216,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2164,8 +2232,7 @@
   <span class="md-ellipsis">
     
   
-    快速区间查询
-  
+  快速区间查询
 
     
   </span>
@@ -2176,10 +2243,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2192,8 +2259,7 @@
   <span class="md-ellipsis">
     
   
-    FWT 入门
-  
+  FWT 入门
 
     
   </span>
@@ -2204,10 +2270,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2220,8 +2286,7 @@
   <span class="md-ellipsis">
     
   
-    浅谈主流 Python 解释器的哈希表实现漏洞
-  
+  浅谈主流 Python 解释器的哈希表实现漏洞
 
     
   </span>
@@ -2232,10 +2297,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2248,8 +2313,7 @@
   <span class="md-ellipsis">
     
   
-    期望线性的平面最近点对算法
-  
+  期望线性的平面最近点对算法
 
     
   </span>
@@ -2260,10 +2324,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2276,8 +2340,7 @@
   <span class="md-ellipsis">
     
   
-    Pohlig–Hellman algorithm
-  
+  Pohlig–Hellman algorithm
 
     
   </span>
@@ -2288,10 +2351,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2304,8 +2367,7 @@
   <span class="md-ellipsis">
     
   
-    多项式全家桶
-  
+  多项式全家桶
 
     
   </span>
@@ -2316,10 +2378,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2332,8 +2394,7 @@
   <span class="md-ellipsis">
     
   
-    质数判定和快速质因数分解
-  
+  质数判定和快速质因数分解
 
     
   </span>
@@ -2344,10 +2405,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2360,8 +2421,7 @@
   <span class="md-ellipsis">
     
   
-    树上数子树颜色
-  
+  树上数子树颜色
 
     
   </span>
@@ -2372,10 +2432,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2388,8 +2448,7 @@
   <span class="md-ellipsis">
     
   
-    快读快写模板 (Linux)
-  
+  快读快写模板 (Linux)
 
     
   </span>
@@ -2400,10 +2459,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2416,8 +2475,7 @@
   <span class="md-ellipsis">
     
   
-    快读快写模板 2
-  
+  快读快写模板 2
 
     
   </span>
@@ -2428,10 +2486,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2444,8 +2502,7 @@
   <span class="md-ellipsis">
     
   
-    十二重计数法
-  
+  十二重计数法
 
     
   </span>
@@ -2456,10 +2513,11 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
@@ -2497,8 +2555,7 @@
   <span class="md-ellipsis">
     
   
-    CTF
-  
+  CTF
 
     
   </span>
@@ -2508,19 +2565,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    CTF
-  
+  CTF
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -2555,8 +2612,7 @@
   <span class="md-ellipsis">
     
   
-    Misc
-  
+  Misc
 
     
   </span>
@@ -2566,19 +2622,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_1_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5_1">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_1_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5_1">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    Misc
-  
+  Misc
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -2591,8 +2647,7 @@
   <span class="md-ellipsis">
     
   
-    Anti-getCurrentPosition
-  
+  Anti-getCurrentPosition
 
     
   </span>
@@ -2603,10 +2658,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2619,8 +2674,7 @@
   <span class="md-ellipsis">
     
   
-    Linux 命令
-  
+  Linux 命令
 
     
   </span>
@@ -2631,10 +2685,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2647,8 +2701,7 @@
   <span class="md-ellipsis">
     
   
-    Swaks 发送邮件
-  
+  Swaks 发送邮件
 
     
   </span>
@@ -2659,18 +2712,20 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
@@ -2708,8 +2763,7 @@
   <span class="md-ellipsis">
     
   
-    ASM
-  
+  ASM
 
     
   </span>
@@ -2719,19 +2773,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_6">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_6">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    ASM
-  
+  ASM
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -2744,8 +2798,7 @@
   <span class="md-ellipsis">
     
   
-    BIOS 中断调用 (int 10H)
-  
+  BIOS 中断调用 (int 10H)
 
     
   </span>
@@ -2756,10 +2809,11 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
@@ -2805,8 +2859,7 @@
   <span class="md-ellipsis">
     
   
-    Tools
-  
+  Tools
 
     
   </span>
@@ -2816,19 +2869,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_7">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_7">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    Tools
-  
+  Tools
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -2841,8 +2894,7 @@
   <span class="md-ellipsis">
     
   
-    About
-  
+  About
 
     
   </span>
@@ -2853,10 +2905,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2869,8 +2921,7 @@
   <span class="md-ellipsis">
     
   
-    Firefox 高级设置
-  
+  Firefox 高级设置
 
     
   </span>
@@ -2881,10 +2932,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2915,8 +2966,7 @@
   <span class="md-ellipsis">
     
   
-    Clash
-  
+  Clash
 
     
   </span>
@@ -2926,19 +2976,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_3_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_7_3">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_3_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_7_3">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    Clash
-  
+  Clash
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -2951,8 +3001,7 @@
   <span class="md-ellipsis">
     
   
-    Hiddify
-  
+  Hiddify
 
     
   </span>
@@ -2963,18 +3012,19 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -3005,8 +3055,7 @@
   <span class="md-ellipsis">
     
   
-    Github
-  
+  Github
 
     
   </span>
@@ -3016,19 +3065,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_4_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_7_4">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_4_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_7_4">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    Github
-  
+  Github
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -3041,8 +3090,7 @@
   <span class="md-ellipsis">
     
   
-    education
-  
+  education
 
     
   </span>
@@ -3053,18 +3101,19 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -3099,8 +3148,7 @@
   <span class="md-ellipsis">
     
   
-    WSL
-  
+  WSL
 
     
   </span>
@@ -3110,19 +3158,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_7_5">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_5_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_7_5">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    WSL
-  
+  WSL
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -3135,8 +3183,7 @@
   <span class="md-ellipsis">
     
   
-    Installation
-  
+  Installation
 
     
   </span>
@@ -3147,10 +3194,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -3163,8 +3210,7 @@
   <span class="md-ellipsis">
     
   
-    Configuration
-  
+  Configuration
 
     
   </span>
@@ -3175,10 +3221,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -3191,8 +3237,7 @@
   <span class="md-ellipsis">
     
   
-    Zsh
-  
+  Zsh
 
     
   </span>
@@ -3203,18 +3248,20 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
@@ -3230,10 +3277,12 @@
               
               <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
                 <div class="md-sidebar__scrollwrap">
+                  
                   <div class="md-sidebar__inner">
                     
 
-<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
   
   
   
@@ -3256,6 +3305,7 @@
 
               
               <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
                 
   <h1>404 - Not found</h1>
 
@@ -3288,8 +3338,8 @@
   
   
     Made with
-    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
-      Material for MkDocs
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
     </a>
   
 </div>
@@ -3299,24 +3349,28 @@
 </footer>
       
     </div>
-    <div class="md-dialog" data-md-component="dialog">
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
       <div class="md-dialog__inner md-typeset"></div>
     </div>
     
-      <div class="md-progress" data-md-component="progress" role="progressbar"></div>
+      
+<div class="md-progress" data-md-component="progress" role="progressbar" aria-label="Loading"></div>
     
     
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "/notes/", "features": ["content.action.edit", "content.action.view", "content.code.annotate", "content.code.copy", "content.footnote.tooltips", "content.tooltips", "header.autohide", "navigation.footer", "navigation.indexes", "navigation.instant", "navigation.instant.progress", "navigation.path", "navigation.tabs", "navigation.top", "navigation.tracking", "search.highlight", "search.share", "search.suggest", "toc.follow"], "search": "/notes/assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"/notes","features":["content.action.edit","content.action.view","content.code.annotate","content.code.copy","content.footnote.tooltips","content.tooltips","header.autohide","navigation.footer","navigation.indexes","navigation.instant","navigation.instant.progress","navigation.path","navigation.tabs","navigation.top","navigation.tracking","search.highlight","search.share","search.suggest","toc.follow"],"redirect":null,"search":"/notes/assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
     
     
-      <script src="/notes/assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      <script src="/notes/assets/javascripts/bundle.40ef154a.min.js"></script>
+      
       
         <script src="/notes/javascripts/mathjax.js"></script>
-      
-        <script src="/notes/javascripts/clarity.js"></script>
       
         <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
       
