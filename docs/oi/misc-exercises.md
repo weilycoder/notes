@@ -26,7 +26,6 @@
 - [*[?]* 棋盘上的守卫 (bzoj 4883)](sol/bzoj4883.md)
 - [*[?]* CF2101B (Div. 1) Quartet Swapping](sol/cf2101B.md)
 - [*[?]* CF2109C (Div. 2) Hacking Numbers](sol/cf2109c.md)
-- [*[?]* Codeforces Round 1046 (Div 2)](sol/cf2136.md)
 - [*[?]* CF2162G (Div. 3) Beautiful Tree](sol/cf2162g.md)
 - [*[?]* Mr. Liang play Card Game (HDU 2023(1))](sol/hdu7277.md)
 - [*[?]* foreverlasting and fried-chicken (HDU 2023(2))](sol/hdu7293.md)
