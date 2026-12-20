@@ -45,3 +45,4 @@
 - [*[?]* Gastronomic Event (SWERC 2021)](sol/qoj3869.md)
 - [*[?]* Trokuti (COTS 2023)](sol/qoj6668.md)
 - [*[?]* 神秘构造题 1](sol/unk0.md)
+- [*[?]* CCPC 11th Jinan A Cipher](sol/ccpc11th-jinan-A.md)
